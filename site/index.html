@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le master informatique garantit-il toujours un emploi ?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Le master informatique garantit-il toujours un emploi ?</h1>
+    <p class="intro">
+      Entre les diplômés de 2022 et ceux de 2024, l'informatique est passée
+      au-dessous de la moyenne des masters. Comparez votre filière.
+    </p>
+
+    <label for="master">Choisissez un master</label>
+    <select id="master"></select>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Promotion</th>
+          <th>Diplômés</th>
+          <th>Taux d'emploi</th>
+          <th>Écart avec la moyenne</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <p class="note">
+      Emploi salarié en France, 12 mois après le diplôme. L'emploi à l'étranger
+      et le travail indépendant ne sont pas comptés. Source : InserSup.
+    </p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
