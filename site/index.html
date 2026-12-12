@@ -17,6 +17,12 @@
     <label for="master">Choisissez un master</label>
     <select id="master"></select>
 
+    <p class="legend">
+      <span class="key"></span><span id="legend-name"></span>
+      <span class="key average"></span>Moyenne des masters
+    </p>
+    <div id="chart"></div>
+
     <table>
       <thead>
         <tr>
@@ -31,9 +37,9 @@
 
     <p class="note">
       Emploi salarié en France, 12 mois après le diplôme. L'emploi à l'étranger
-      et le travail indépendant ne sont pas comptés. Source : InserSup.
+      et le travail indépendant ne sont pas comptés. Quand un master compte peu de diplômés, son taux peut beaucoup varier par hasard. Source : InserSup.
     </p>
   </main>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
