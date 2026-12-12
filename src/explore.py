@@ -5,7 +5,7 @@ print("All lines:", len(df))
 
 mask = (
     (df["uo_lib"] == "National")
-  #  & (df["genre"] == "ensemble")
+    & (df["genre"] == "ensemble")
     & (df["nationalite"] == "ensemble")
     & (df["regime_inscription"] == "ensemble")
     & (df["obtention_diplome"] == "diplômé")
