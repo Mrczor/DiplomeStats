@@ -2,6 +2,8 @@
 
 **Le master informatique garantit-il toujours un emploi en France ?**
 
+**[Voir le site](https://masters.miraczor.dev)**
+
 *[English version below](#english-version)*
 
 Analyse de l'insertion professionnelle des diplômés de master informatique, à partir des données ouvertes InserSup du ministère de l'Enseignement supérieur.
@@ -44,6 +46,8 @@ python -m venv .venv
 # English version
 
 **Is a master's in computer science still a job guarantee in France?**
+
+**[Visit the website](https://masters.miraczor.dev)**
 
 An analysis of employment outcomes for computer science master's graduates, based on InserSup open data from the French Ministry of Higher Education.
 
