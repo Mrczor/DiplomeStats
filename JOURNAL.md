@@ -9,6 +9,7 @@ Le master informatique garantit-il toujours un emploi en France ? Qu'est-ce qui 
 Données ouvertes InserSup (ministère de l'Enseignement supérieur), niveau national.
 Indicateur principal : part des diplômés en emploi salarié en France 12 mois après le diplôme.
 Date de téléchargement : 2026-12-12
+Données MonMaster (candidatures en master, session 2024), téléchargées le 2026-12-13, pour mesurer la sélectivité.
 
 ## Choix
 - Garder uniquement les diplômés (`diplômé`), car la question porte sur les personnes qui ont obtenu leur master.
@@ -65,6 +66,7 @@ Is a master's in computer science still a job guarantee in France? What changed 
 InserSup open data (French Ministry of Higher Education), national level.
 Main indicator: share of graduates in salaried employment in France 12 months after graduation.
 Download date: 2026-12-12
+MonMaster data (master's applications, 2024 session), downloaded on 2026-12-13, to measure selectivity.
 
 ## Decisions
 - Keep only graduates (`diplômé`), because the question is about people who finished their master's.

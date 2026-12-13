@@ -6,7 +6,7 @@
 
 *[English version below](#english-version)*
 
-Analyse de l'insertion professionnelle des diplômés de master informatique, à partir des données ouvertes InserSup du ministère de l'Enseignement supérieur.
+Analyse de l'insertion professionnelle des diplômés de master informatique, à partir des données ouvertes InserSup et MonMaster du ministère de l'Enseignement supérieur : évolution entre 2022 et 2024, apprentissage, universités et sélectivité.
 
 ![Taux d'emploi salarié en France des diplômés de master informatique](reports/figures/employment_rate.png)
 
@@ -21,6 +21,9 @@ Emploi salarié en France, 12 mois après le diplôme :
 - L'informatique est passée au-dessous de la moyenne des masters.
 - Ce n'est pas la seule filière touchée : 19 des 45 grands masters montrent une baisse nette.
 - Les apprentis ont un taux plus élevé (73,5 % contre 59,7 % en 2024), mais ils ont aussi été touchés.
+- La hausse de la part d'apprentis a légèrement atténué la baisse : sans elle, le recul aurait été de 10,2 points.
+- Seules 3 universités sur 49 se distinguent nettement du taux national (graphique en entonnoir). Plusieurs taux bas concernent des universités frontalières, où l'emploi à l'étranger n'est pas compté.
+- Les masters les plus sélectifs (MonMaster) ont un taux d'emploi un peu plus élevé, mais le lien est faible (corrélation de -0,34).
 
 Ces chiffres ne comptent ni l'emploi à l'étranger ni le travail indépendant, et ils n'expliquent pas les causes de la baisse. La méthode, les choix et les limites sont détaillés dans le [journal de bord](JOURNAL.md).
 
@@ -32,14 +35,19 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python src/download.py
 .venv\Scripts\python src/download_national.py
+.venv\Scripts\python src/download_monmaster.py
 .venv\Scripts\python src/plot.py
 .venv\Scripts\python src/compare.py
 .venv\Scripts\python src/rank_changes.py
 .venv\Scripts\python src/groups.py
+.venv\Scripts\python src/export_site.py
+.venv\Scripts\python src/export_universities.py
+.venv\Scripts\python src/composition.py
+.venv\Scripts\python src/selectivity.py
 ```
 
 ## Source
-[InserSup](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/), ministère de l'Enseignement supérieur, Licence Ouverte v2.0. Données téléchargées le 12 décembre 2026.
+[InserSup](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/) et [MonMaster](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-mon_master/), ministère de l'Enseignement supérieur, Licence Ouverte v2.0. Données InserSup téléchargées le 12 décembre 2026, données MonMaster le 13 décembre 2026.
 
 ---
 
@@ -49,7 +57,7 @@ python -m venv .venv
 
 **[Visit the website](https://masters.miraczor.dev)**
 
-An analysis of employment outcomes for computer science master's graduates, based on InserSup open data from the French Ministry of Higher Education.
+An analysis of employment outcomes for computer science master's graduates, based on InserSup and MonMaster open data from the French Ministry of Higher Education: the change between 2022 and 2024, apprenticeships, universities and selectivity.
 
 ## Main findings
 Salaried employment in France, 12 months after graduation:
@@ -62,6 +70,9 @@ Salaried employment in France, 12 months after graduation:
 - Computer science fell below the average for all master's degrees.
 - It is not the only field affected: 19 of the 45 large master's degrees show a clear drop.
 - Apprentices have a higher rate (73.5% against 59.7% in 2024), but they were affected too.
+- The rising share of apprentices slightly softened the drop: without it, the fall would have been 10.2 points.
+- Only 3 of 49 universities differ clearly from the national rate (funnel plot). Several low rates are at universities near a border, where jobs abroad are not counted.
+- More selective master's degrees (MonMaster) have a slightly higher employment rate, but the link is weak (correlation of -0.34).
 
 These figures do not count jobs abroad or self-employment, and they do not explain the causes of the drop. The method, decisions and limits are in the [journal](JOURNAL.md).
 
@@ -69,4 +80,4 @@ These figures do not count jobs abroad or self-employment, and they do not expla
 Use the commands in the French section above.
 
 ## Source
-[InserSup](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/), French Ministry of Higher Education, Licence Ouverte v2.0. Data downloaded on 12 December 2026.
+[InserSup](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/) and [MonMaster](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-mon_master/), French Ministry of Higher Education, Licence Ouverte v2.0. InserSup data downloaded on 12 December 2026, MonMaster data on 13 December 2026.
