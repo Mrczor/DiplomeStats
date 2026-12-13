@@ -1,0 +1,21 @@
+{
+  "total": -9.43,
+  "within": -10.22,
+  "mix": 0.79,
+  "groups": [
+    {
+      "group": "apprentices",
+      "share_2022": 26.7,
+      "share_2024": 33.32,
+      "rate_2022": 81.1,
+      "rate_2024": 73.48
+    },
+    {
+      "group": "others",
+      "share_2022": 73.3,
+      "share_2024": 66.68,
+      "rate_2022": 71.06,
+      "rate_2024": 59.72
+    }
+  ]
+}

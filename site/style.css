@@ -196,6 +196,49 @@ select {
   border-top: 3px dashed #6b7280;
 }
 
+.equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: system-ui, sans-serif;
+}
+
+.term {
+  flex: 1 1 140px;
+  padding: 16px;
+  border: 1px solid var(--line);
+}
+
+.term.total {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.term p {
+  margin: 0;
+}
+
+.term-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.term-label {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.operator {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
 .result {
   min-height: 1.5em;
   margin: 12px 0 0;
@@ -354,6 +397,20 @@ footer {
 
   table {
     font-size: 0.9rem;
+  }
+
+  .term {
+    flex-basis: 100%;
+  }
+
+  .term-value {
+    font-size: 1.5rem;
+  }
+
+  .operator {
+    width: 100%;
+    line-height: 1;
+    text-align: center;
   }
 
   th,

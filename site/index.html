@@ -278,6 +278,69 @@
             ce que l'indicateur mesure vraiment.
           </p>
         </aside>
+
+        <h3>3.5 La moyenne cache-t-elle une baisse plus forte&nbsp;?</h3>
+        <p>
+          Une moyenne peut évoluer même si aucun groupe ne change, simplement parce que le poids des
+          groupes change. Or la part d'apprentis parmi les diplômés d'informatique est passée de
+          26,7&nbsp;% en 2022 à 33,3&nbsp;% en 2024. Comme les apprentis ont un taux d'emploi plus
+          élevé, leur poids croissant a pu soutenir la moyenne.
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 3.</strong> Décomposition de l'évolution du taux d'emploi salarié en France
+            à 12 mois, master informatique, de 2022 à 2024 (en points).
+          </figcaption>
+          <div class="equation" id="composition-equation">
+            <div class="term">
+              <p class="term-value" data-value="within">–</p>
+              <p class="term-label">Évolution au sein des groupes</p>
+            </div>
+            <p class="operator" aria-hidden="true">+</p>
+            <div class="term">
+              <p class="term-value" data-value="mix">–</p>
+              <p class="term-label">Changement de la part d'apprentis</p>
+            </div>
+            <p class="operator" aria-hidden="true">=</p>
+            <div class="term total">
+              <p class="term-value" data-value="total">–</p>
+              <p class="term-label">Évolution observée</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>
+                <strong>Tableau 2.</strong> Part et taux d'emploi de chaque groupe.
+              </caption>
+              <thead>
+                <tr>
+                  <th>Groupe</th>
+                  <th>Part 2022</th>
+                  <th>Part 2024</th>
+                  <th>Taux 2022</th>
+                  <th>Taux 2024</th>
+                </tr>
+              </thead>
+              <tbody id="composition-rows"></tbody>
+            </table>
+          </div>
+        </figure>
+
+        <p>
+          L'effet existe, mais il est modeste. Au sein des groupes, le taux a reculé de 10,2 points.
+          La hausse de la part d'apprentis l'a remonté de 0,8 point, d'où la baisse observée de
+          9,4 points. Autrement dit, si la part d'apprentis était restée celle de 2022, la baisse
+          aurait été un peu plus forte. La situation de chaque groupe s'est donc légèrement plus
+          dégradée que ne le laisse voir la moyenne.
+        </p>
+        <p class="note">
+          Méthode&nbsp;: chaque part est pondérée par la moyenne des deux années (décomposition
+          symétrique), de sorte que les deux effets s'additionnent exactement. Le calcul ne tient
+          compte que de l'apprentissage&nbsp;; d'autres changements de composition (part des femmes,
+          des étudiants étrangers) ne sont pas pris en compte.
+        </p>
       </section>
 
       <section id="limites">
@@ -339,5 +402,6 @@
 
   <script type="module" src="app.js"></script>
   <script type="module" src="universities.js"></script>
+  <script type="module" src="composition.js"></script>
 </body>
 </html>
