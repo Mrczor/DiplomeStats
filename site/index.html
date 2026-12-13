@@ -198,6 +198,86 @@
             en emploi</em>, et non <em>l'apprentissage fait trouver un emploi</em>.
           </p>
         </aside>
+
+        <h3>3.4 Toutes les universités ne se valent-elles pas&nbsp;?</h3>
+        <p>
+          Classer les universités par taux d'emploi serait trompeur. Dans un master de 30 diplômés,
+          trois personnes de plus ou de moins en emploi font varier le taux de 10 points. Un simple
+          classement placerait donc en tête et en queue surtout les petites formations, par hasard.
+        </p>
+        <p>
+          La figure 2 tient compte de la taille de chaque master. Chaque point est une université. La
+          zone bleue montre jusqu'où une université «&nbsp;moyenne&nbsp;» peut s'écarter du taux national
+          par simple hasard. Elle est large pour les petits masters et se resserre pour les grands,
+          d'où sa forme d'entonnoir. Seuls les points situés hors de cette zone peuvent être
+          considérés comme différents.
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 2.</strong> Taux d'emploi salarié en France à 12 mois des diplômés 2024 du
+            master informatique, par université, selon le nombre de diplômés.
+          </figcaption>
+
+          <label for="university">Trouvez une université</label>
+          <select id="university"></select>
+          <p id="university-result" class="result" aria-live="polite"></p>
+
+          <ul class="legend funnel-legend">
+            <li><span class="swatch band"></span>Écart possible par hasard (95&nbsp;%)</li>
+            <li><span class="key limit"></span>Limite stricte (99,8&nbsp;%)</li>
+            <li><span class="dot within"></span>Dans la norme</li>
+            <li><span class="dot outside"></span>Hors de la zone à 95&nbsp;%</li>
+            <li><span class="dot clear"></span>Au-delà de la limite stricte</li>
+          </ul>
+          <div id="funnel"></div>
+
+          <details>
+            <summary>Voir toutes les universités</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Université</th>
+                    <th>Diplômés</th>
+                    <th>Taux d'emploi</th>
+                    <th>Situation</th>
+                  </tr>
+                </thead>
+                <tbody id="university-rows"></tbody>
+              </table>
+            </div>
+          </details>
+
+          <p class="note">
+            Les universités de moins de 20 diplômés en 2024 ne sont pas représentées, car leurs
+            résultats sont publiés sur deux promotions cumulées. Source&nbsp;: InserSup.
+          </p>
+        </figure>
+
+        <p>
+          Sur 49 universités, 41 restent dans la zone attendue. Huit en sortent, alors qu'environ deux
+          ou trois en sortiraient par simple hasard. Seules trois dépassent la limite stricte&nbsp;:
+          l'Université de Rennes au-dessus (82,0&nbsp;%), l'Université de Lorraine (40,4&nbsp;%) et
+          l'Université Côte d'Azur (37,0&nbsp;%) en dessous. Pour la grande majorité des étudiants, le
+          choix de l'université pèse donc moins que ce que laisserait croire un classement.
+        </p>
+
+        <aside class="box">
+          <h4>Pourquoi des taux bas près des frontières&nbsp;?</h4>
+          <p>
+            Plusieurs universités aux taux bas sont proches d'une frontière&nbsp;: Lorraine (Luxembourg),
+            Côte d'Azur et EURECOM (Monaco), Haute-Alsace (Suisse), Savoie Mont Blanc (Genève). Or
+            l'indicateur ne compte que l'<strong>emploi salarié en France</strong>. Un diplômé de Nancy
+            qui travaille au Luxembourg apparaît donc comme «&nbsp;sans emploi salarié en France&nbsp;».
+          </p>
+          <p>
+            C'est une hypothèse, pas une conclusion. Strasbourg, proche de l'Allemagne, reste dans la
+            moyenne, et les données ouvertes ne donnent pas l'emploi à l'étranger par université. Mais
+            elle rappelle une règle importante&nbsp;: avant d'interpréter un écart, il faut se demander
+            ce que l'indicateur mesure vraiment.
+          </p>
+        </aside>
       </section>
 
       <section id="limites">
@@ -258,5 +338,6 @@
   </footer>
 
   <script type="module" src="app.js"></script>
+  <script type="module" src="universities.js"></script>
 </body>
 </html>

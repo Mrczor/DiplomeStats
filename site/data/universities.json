@@ -1,0 +1,398 @@
+{
+  "year": 2024,
+  "national_rate": 64.3,
+  "universities": [
+    {
+      "name": "Université Côte d'Azur",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "graduates": 46,
+      "employed": 17,
+      "rate": 36.96,
+      "status": "clearly_below"
+    },
+    {
+      "name": "Aix-Marseille Université",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "graduates": 86,
+      "employed": 63,
+      "rate": 73.26,
+      "status": "within"
+    },
+    {
+      "name": "EURECOM",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "graduates": 32,
+      "employed": 15,
+      "rate": 46.88,
+      "status": "below"
+    },
+    {
+      "name": "Université de Caen Normandie",
+      "region": "Normandie",
+      "graduates": 33,
+      "employed": 18,
+      "rate": 54.55,
+      "status": "within"
+    },
+    {
+      "name": "Nantes Université",
+      "region": "Pays de la Loire",
+      "graduates": 57,
+      "employed": 29,
+      "rate": 50.88,
+      "status": "below"
+    },
+    {
+      "name": "Université Clermont Auvergne",
+      "region": "Auvergne-Rhône-Alpes",
+      "graduates": 61,
+      "employed": 44,
+      "rate": 72.13,
+      "status": "within"
+    },
+    {
+      "name": "Université Lumière - Lyon 2",
+      "region": "Auvergne-Rhône-Alpes",
+      "graduates": 97,
+      "employed": 64,
+      "rate": 65.98,
+      "status": "within"
+    },
+    {
+      "name": "Sorbonne Université",
+      "region": "Île-de-France",
+      "graduates": 238,
+      "employed": 151,
+      "rate": 63.45,
+      "status": "within"
+    },
+    {
+      "name": "Université Paris Cité",
+      "region": "Île-de-France",
+      "graduates": 157,
+      "employed": 91,
+      "rate": 57.96,
+      "status": "within"
+    },
+    {
+      "name": "Université de Picardie Jules Verne",
+      "region": "Hauts-de-France",
+      "graduates": 29,
+      "employed": 21,
+      "rate": 72.41,
+      "status": "within"
+    },
+    {
+      "name": "Université de Limoges",
+      "region": "Nouvelle-Aquitaine",
+      "graduates": 35,
+      "employed": 20,
+      "rate": 57.14,
+      "status": "within"
+    },
+    {
+      "name": "Université de Bordeaux",
+      "region": "Nouvelle-Aquitaine",
+      "graduates": 97,
+      "employed": 61,
+      "rate": 62.89,
+      "status": "within"
+    },
+    {
+      "name": "Université de Lorraine",
+      "region": "Grand Est",
+      "graduates": 109,
+      "employed": 44,
+      "rate": 40.37,
+      "status": "clearly_below"
+    },
+    {
+      "name": "Université d'Angers",
+      "region": "Pays de la Loire",
+      "graduates": 22,
+      "employed": 16,
+      "rate": 72.73,
+      "status": "within"
+    },
+    {
+      "name": "Université de Lille",
+      "region": "Hauts-de-France",
+      "graduates": 61,
+      "employed": 42,
+      "rate": 68.85,
+      "status": "within"
+    },
+    {
+      "name": "Université de Pau et des Pays de l'Adour",
+      "region": "Nouvelle-Aquitaine",
+      "graduates": 30,
+      "employed": 22,
+      "rate": 73.33,
+      "status": "within"
+    },
+    {
+      "name": "Université de Strasbourg",
+      "region": "Grand Est",
+      "graduates": 87,
+      "employed": 59,
+      "rate": 67.82,
+      "status": "within"
+    },
+    {
+      "name": "Le Mans Université",
+      "region": "Pays de la Loire",
+      "graduates": 31,
+      "employed": 28,
+      "rate": 90.32,
+      "status": "above"
+    },
+    {
+      "name": "Université Paris Dauphine - PSL",
+      "region": "Île-de-France",
+      "graduates": 167,
+      "employed": 102,
+      "rate": 61.08,
+      "status": "within"
+    },
+    {
+      "name": "Avignon Université",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "graduates": 56,
+      "employed": 44,
+      "rate": 78.57,
+      "status": "above"
+    },
+    {
+      "name": "Université Paris-Est Créteil",
+      "region": "Île-de-France",
+      "graduates": 26,
+      "employed": 20,
+      "rate": 76.92,
+      "status": "within"
+    },
+    {
+      "name": "Université Marie et Louis Pasteur",
+      "region": "Bourgogne-Franche-Comté",
+      "graduates": 51,
+      "employed": 34,
+      "rate": 66.67,
+      "status": "within"
+    },
+    {
+      "name": "Université de Bretagne Occidentale",
+      "region": "Bretagne",
+      "graduates": 98,
+      "employed": 65,
+      "rate": 66.33,
+      "status": "within"
+    },
+    {
+      "name": "Université de Montpellier",
+      "region": "Occitanie",
+      "graduates": 92,
+      "employed": 58,
+      "rate": 63.04,
+      "status": "within"
+    },
+    {
+      "name": "Institut polytechnique de Grenoble",
+      "region": "Auvergne-Rhône-Alpes",
+      "graduates": 67,
+      "employed": 47,
+      "rate": 70.15,
+      "status": "within"
+    },
+    {
+      "name": "Université Jean Monnet - Saint-Etienne",
+      "region": "Auvergne-Rhône-Alpes",
+      "graduates": 28,
+      "employed": 16,
+      "rate": 57.14,
+      "status": "within"
+    },
+    {
+      "name": "Université d'Orléans",
+      "region": "Centre-Val de Loire",
+      "graduates": 43,
+      "employed": 29,
+      "rate": 67.44,
+      "status": "within"
+    },
+    {
+      "name": "Université d'Artois",
+      "region": "Hauts-de-France",
+      "graduates": 37,
+      "employed": 26,
+      "rate": 70.27,
+      "status": "within"
+    },
+    {
+      "name": "Université Claude Bernard - Lyon 1",
+      "region": "Auvergne-Rhône-Alpes",
+      "graduates": 105,
+      "employed": 71,
+      "rate": 67.62,
+      "status": "within"
+    },
+    {
+      "name": "Université de Rouen Normandie",
+      "region": "Normandie",
+      "graduates": 25,
+      "employed": 20,
+      "rate": 80.0,
+      "status": "within"
+    },
+    {
+      "name": "Université Paris-Saclay",
+      "region": "Île-de-France",
+      "graduates": 132,
+      "employed": 74,
+      "rate": 56.06,
+      "status": "below"
+    },
+    {
+      "name": "Université Sorbonne Paris Nord",
+      "region": "Île-de-France",
+      "graduates": 57,
+      "employed": 36,
+      "rate": 63.16,
+      "status": "within"
+    },
+    {
+      "name": "Université Paris 8",
+      "region": "Île-de-France",
+      "graduates": 64,
+      "employed": 41,
+      "rate": 64.06,
+      "status": "within"
+    },
+    {
+      "name": "La Rochelle Université",
+      "region": "Nouvelle-Aquitaine",
+      "graduates": 35,
+      "employed": 26,
+      "rate": 74.29,
+      "status": "within"
+    },
+    {
+      "name": "Université de Toulouse",
+      "region": "Occitanie",
+      "graduates": 109,
+      "employed": 69,
+      "rate": 63.3,
+      "status": "within"
+    },
+    {
+      "name": "Université Bretagne Sud",
+      "region": "Bretagne",
+      "graduates": 26,
+      "employed": 15,
+      "rate": 57.69,
+      "status": "within"
+    },
+    {
+      "name": "Université du Littoral Côte d'Opale",
+      "region": "Hauts-de-France",
+      "graduates": 27,
+      "employed": 22,
+      "rate": 81.48,
+      "status": "within"
+    },
+    {
+      "name": "Université Polytechnique Hauts-de-France",
+      "region": "Hauts-de-France",
+      "graduates": 61,
+      "employed": 35,
+      "rate": 57.38,
+      "status": "within"
+    },
+    {
+      "name": "Institut national des sciences appliquées Hauts-de-France",
+      "region": "Hauts-de-France",
+      "graduates": 61,
+      "employed": 35,
+      "rate": 57.38,
+      "status": "within"
+    },
+    {
+      "name": "Université de Haute-Alsace",
+      "region": "Grand Est",
+      "graduates": 20,
+      "employed": 10,
+      "rate": 50.0,
+      "status": "within"
+    },
+    {
+      "name": "Université Le Havre Normandie",
+      "region": "Normandie",
+      "graduates": 29,
+      "employed": 21,
+      "rate": 72.41,
+      "status": "within"
+    },
+    {
+      "name": "Université Gustave Eiffel",
+      "region": "Île-de-France",
+      "graduates": 87,
+      "employed": 52,
+      "rate": 59.77,
+      "status": "within"
+    },
+    {
+      "name": "Université de Poitiers",
+      "region": "Nouvelle-Aquitaine",
+      "graduates": 32,
+      "employed": 25,
+      "rate": 78.12,
+      "status": "within"
+    },
+    {
+      "name": "Institut polytechnique de Paris",
+      "region": "Île-de-France",
+      "graduates": 41,
+      "employed": 26,
+      "rate": 63.41,
+      "status": "within"
+    },
+    {
+      "name": "Université Bourgogne Europe",
+      "region": "Bourgogne-Franche-Comté",
+      "graduates": 63,
+      "employed": 42,
+      "rate": 66.67,
+      "status": "within"
+    },
+    {
+      "name": "Université de Rennes",
+      "region": "Bretagne",
+      "graduates": 100,
+      "employed": 82,
+      "rate": 82.0,
+      "status": "clearly_above"
+    },
+    {
+      "name": "Université Grenoble Alpes",
+      "region": "Auvergne-Rhône-Alpes",
+      "graduates": 76,
+      "employed": 52,
+      "rate": 68.42,
+      "status": "within"
+    },
+    {
+      "name": "Institut catholique de Lille",
+      "region": "Hauts-de-France",
+      "graduates": 47,
+      "employed": 24,
+      "rate": 51.06,
+      "status": "within"
+    },
+    {
+      "name": "Université Savoie Mont Blanc",
+      "region": "Auvergne-Rhône-Alpes",
+      "graduates": 24,
+      "employed": 12,
+      "rate": 50.0,
+      "status": "within"
+    }
+  ]
+}

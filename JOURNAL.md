@@ -15,16 +15,23 @@ Date de téléchargement : 2026-12-12
 - Comparer des taux et non des effectifs, car le nombre de diplômés change chaque année.
 - Traiter les salaires non disponibles (`nd`) comme des valeurs manquantes, jamais comme des 0.
 - Comparer uniquement les masters d'au moins 500 diplômés chacune des deux années, car les petits groupes varient beaucoup par hasard.
+- Universités : utiliser la mention « Informatique » et la promotion 2024 seule. Les universités de moins de 20 diplômés, publiées en cumul « 2023,2024 », sont donc exclues.
+- Universités : utiliser le nom actuel de l'établissement (`uo_lib_actuel`), car certaines universités ont fusionné.
+- Universités : ne pas faire de classement, car les petits effectifs varient beaucoup par hasard. Utiliser un graphique en entonnoir (funnel plot) centré sur le taux national, avec deux limites : 95 % et 99,8 %. La limite à 99,8 % sert à éviter les faux signaux quand on compare beaucoup d'universités à la fois.
 
 ## Hypothèse
 - Mon intuition avant de regarder : l'informatique a plus baissé que la moyenne, mais sans écart énorme.
 - Résultat : la direction était bonne, mais la baisse est environ 2,4 fois plus forte que la moyenne.
+- Universités, avant de regarder : sur une soixantaine d'universités, 8 à 10 seront nettement au-dessus ou au-dessous du taux national (limite à 99,8 %).
+- Résultat : seulement 3 universités sur 49 sont nettement différentes. Les écarts entre universités sont plus faibles que prévu.
 
 ## Résultats (de 2022 à 2024)
 1. **L'informatique a perdu son avantage.** Son taux passe de 73,7 % à 64,3 % (-9,4 points), contre -3,9 points pour l'ensemble des masters. Il était 4,7 points au-dessus de la moyenne en 2022 et se trouve 0,9 point en dessous en 2024.
 2. **Ce n'est pas la seule filière touchée.** 19 des 45 grands masters montrent une baisse nette et aucun ne montre une hausse nette. La MIAGE, une filière proche, recule de 8,9 points.
 3. **Les apprentis ont un taux plus élevé, mais ils n'ont pas été épargnés.** En 2024 : 73,5 %, contre 59,7 % pour les autres. Leur taux a tout de même baissé de 7,6 points, et on ne peut pas affirmer qu'ils ont moins baissé que les autres.
 4. **L'écart entre les hommes et les femmes s'est refermé.** Le taux des hommes baisse de 10,9 points. L'évolution pour les femmes (-4,1) reste dans la marge d'erreur. Les hommes avaient 6 points d'avance en 2022 ; les deux groupes sont à peu près au même niveau en 2024.
+5. **La plupart des universités sont dans la norme (promotion 2024).** Sur 49 universités, 41 restent dans la limite à 95 %. 8 en sortent, alors qu'environ 2 ou 3 sortiraient par simple hasard. Seules 3 dépassent la limite à 99,8 % : l'Université de Rennes au-dessus (82,0 %, 100 diplômés), l'Université de Lorraine (40,4 %, 109 diplômés) et l'Université Côte d'Azur (37,0 %, 46 diplômés) en dessous.
+6. **Les taux bas se concentrent près des frontières.** Lorraine (Luxembourg), Côte d'Azur et EURECOM (Monaco), Haute-Alsace (Suisse) et Savoie Mont Blanc (Genève) ont des taux bas. Hypothèse : beaucoup de diplômés travaillent de l'autre côté de la frontière, ce que l'indicateur « emploi salarié en France » ne compte pas. Strasbourg, proche de l'Allemagne, est pourtant dans la moyenne. Les données ouvertes ne permettent pas de le vérifier.
 
 ## Limites
 - Les personnes qui travaillent à l'étranger ou à leur compte ne sont pas comptées : « pas en emploi salarié en France » ne veut pas dire « au chômage ».
@@ -34,6 +41,7 @@ Date de téléchargement : 2026-12-12
 ## Questions ouvertes
 - 2024 : hommes + femmes = 3203, mais le total est de 3202. Pourquoi ?
 - 2019 : le taux de l'ensemble des masters est très bas (53,48 %). Les données ont-elles été collectées autrement ?
+- Les taux bas des universités frontalières viennent-ils du travail à l'étranger ? Il faudrait une donnée sur l'emploi à l'étranger par université.
 
 ---
 
@@ -52,16 +60,23 @@ Download date: 2026-12-12
 - Compare rates, not counts, because the number of graduates changes every year.
 - Keep missing salaries (`nd`) as missing, never as 0.
 - Compare only masters with at least 500 graduates in both years, because small groups vary a lot by chance.
+- Universities: use the "Informatique" master and the 2024 cohort only. Universities with fewer than 20 graduates, published as a combined "2023,2024" cohort, are therefore left out.
+- Universities: use the current name of each university (`uo_lib_actuel`), because some universities merged.
+- Universities: do not rank them, because small groups vary a lot by chance. Use a funnel plot centred on the national rate, with two limits: 95% and 99.8%. The 99.8% limit avoids false signals when many universities are compared at once.
 
 ## Hypothesis
 - My guess before looking: computer science dropped more than the average, but not by a huge amount.
 - Result: the direction was right, but the drop was about 2.4 times the average.
+- Universities, before looking: out of about sixty universities, 8 to 10 will be clearly above or below the national rate (99.8% limit).
+- Result: only 3 of the 49 universities are clearly different. Universities differ less than expected.
 
 ## Findings (2022 to 2024)
 1. **Computer science lost its advantage.** Its rate fell from 73.7% to 64.3% (-9.4 points), against -3.9 points for all masters. It was 4.7 points above the average in 2022 and 0.9 points below it in 2024.
 2. **It is not the only field affected.** 19 of the 45 large masters show a clear drop and none shows a clear rise. MIAGE, a related field, fell by 8.9 points.
 3. **Apprentices have a higher rate, but they were not protected.** In 2024: 73.5%, against 59.7% for the others. Their rate still fell by 7.6 points, and we cannot say that they dropped less than the others.
 4. **The gap between men and women closed.** Men fell by 10.9 points. The change for women (-4.1) is within the margin of error. Men were 6 points ahead in 2022, and both groups were at about the same level in 2024.
+5. **Most universities are within the normal range (2024 cohort).** Of 49 universities, 41 stay within the 95% limit. 8 fall outside it, when about 2 or 3 would by chance alone. Only 3 cross the 99.8% limit: Université de Rennes above (82.0%, 100 graduates), Université de Lorraine (40.4%, 109 graduates) and Université Côte d'Azur (37.0%, 46 graduates) below.
+6. **Low rates cluster near the borders.** Lorraine (Luxembourg), Côte d'Azur and EURECOM (Monaco), Haute-Alsace (Switzerland) and Savoie Mont Blanc (Geneva) have low rates. Hypothesis: many graduates work across the border, which the "salaried employment in France" indicator does not count. Strasbourg, near Germany, is still close to the average. The open data cannot confirm this.
 
 ## Limits
 - People who work abroad or are self-employed are not counted, so "not in salaried employment in France" does not mean "unemployed".
@@ -71,3 +86,4 @@ Download date: 2026-12-12
 ## Open questions
 - 2024: men + women = 3203, but the total is 3202. Why?
 - 2019: the rate for all masters is very low (53.48%). Was the data collected differently?
+- Do border universities have low rates because graduates work abroad? This would need data on employment abroad by university.

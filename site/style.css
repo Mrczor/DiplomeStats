@@ -196,6 +196,74 @@ select {
   border-top: 3px dashed #6b7280;
 }
 
+.result {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.funnel-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.funnel-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch.band {
+  width: 18px;
+  height: 12px;
+  background: rgba(42, 120, 214, 0.15);
+}
+
+.key.limit {
+  margin-right: 0;
+  border-top: 2px dashed #6b7280;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.within {
+  background: #b8bfcc;
+}
+
+.dot.outside {
+  background: #596275;
+}
+
+.dot.clear {
+  background: var(--accent);
+}
+
+details {
+  margin-top: 16px;
+  font-family: system-ui, sans-serif;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+details td:last-child,
+details th:last-child {
+  white-space: normal;
+  text-align: left;
+}
+
 .table-wrap {
   margin-top: 24px;
   overflow-x: auto;
