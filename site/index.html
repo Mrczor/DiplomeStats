@@ -341,6 +341,54 @@
           compte que de l'apprentissage&nbsp;; d'autres changements de composition (part des femmes,
           des étudiants étrangers) ne sont pas pris en compte.
         </p>
+
+        <h3>3.6 Les masters les plus sélectifs mènent-ils plus souvent à l'emploi&nbsp;?</h3>
+        <p>
+          La plateforme MonMaster publie, pour chaque formation, le nombre de candidats et le nombre de
+          ceux qui ont reçu une proposition d'admission. Le <strong>taux de proposition</strong> mesure
+          la sélectivité&nbsp;: plus il est bas, plus l'accès est difficile. En informatique, il est
+          souvent proche de 15&nbsp;%, soit environ une proposition pour six ou sept candidats. La
+          figure 4 le compare au taux d'emploi des diplômés de chaque université.
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 4.</strong> Taux d'emploi salarié en France à 12 mois (diplômés 2024) selon
+            le taux de proposition MonMaster (session 2024), master informatique, par université. La
+            ligne pointillée indique la tendance moyenne.
+          </figcaption>
+          <p id="selectivity-summary" class="result"></p>
+          <div id="selectivity"></div>
+          <p class="note">
+            Taux de proposition en phase principale, hors parcours en alternance. 46 universités
+            présentes dans les deux sources. Sources&nbsp;: MonMaster, InserSup.
+          </p>
+        </figure>
+
+        <p>
+          La tendance va dans le sens attendu&nbsp;: les universités les plus sélectives ont un taux
+          d'emploi un peu plus élevé. Mais le lien est faible. La corrélation de −0,34 signifie que la
+          sélectivité n'explique qu'environ 12&nbsp;% des écarts entre universités. Elle est encore plus
+          faible quand on compare les rangs plutôt que les valeurs (−0,25), ce qui montre qu'une partie
+          du lien tient à quelques universités. Des universités très demandées comme Paris-Saclay
+          (12&nbsp;% de propositions) restent d'ailleurs sous la moyenne (56&nbsp;% d'emploi).
+        </p>
+
+        <aside class="box">
+          <h4>Sélectivité ou qualité de la formation&nbsp;?</h4>
+          <p>
+            Même si le lien était plus fort, il ne prouverait pas que la formation est meilleure. Un
+            master sélectif recrute des étudiants qui avaient déjà de bons dossiers&nbsp;: c'est le même
+            <strong>biais de sélection</strong> que pour l'apprentissage.
+          </p>
+          <p>
+            Deux autres précautions s'imposent. Les candidats MonMaster de 2024 ne sont pas les
+            diplômés de 2024, entrés en master en 2022&nbsp;: on suppose que la sélectivité d'une
+            université change peu d'une année à l'autre. Et un taux de proposition bas peut aussi
+            refléter la popularité d'une université, car un même étudiant postule souvent à de
+            nombreux masters.
+          </p>
+        </aside>
       </section>
 
       <section id="limites">
@@ -373,6 +421,12 @@
           étudiant, l'apprentissage reste associé à de meilleurs résultats, sans que l'on puisse dire
           qu'il en est la cause.
         </p>
+        <p>
+          Le choix de l'université compte moins qu'on ne pourrait le croire&nbsp;: la plupart des
+          universités sont dans la norme, et les masters les plus sélectifs ne font qu'un peu mieux
+          que les autres. Enfin, certains taux bas, près des frontières, rappellent qu'un indicateur ne
+          mesure que ce pour quoi il a été conçu&nbsp;: ici, l'emploi salarié en France.
+        </p>
       </section>
 
       <section id="annexe">
@@ -403,5 +457,6 @@
   <script type="module" src="app.js"></script>
   <script type="module" src="universities.js"></script>
   <script type="module" src="composition.js"></script>
+  <script type="module" src="selectivity.js"></script>
 </body>
 </html>

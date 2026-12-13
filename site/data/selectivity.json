@@ -1,0 +1,331 @@
+{
+  "session": 2024,
+  "n": 46,
+  "pearson": -0.34,
+  "spearman": -0.25,
+  "p_value": 0.025,
+  "universities": [
+    {
+      "name": "Université Côte d'Azur",
+      "candidates": 1312,
+      "graduates": 46,
+      "offer_rate": 16.2,
+      "employment_rate": 37.0
+    },
+    {
+      "name": "Aix-Marseille Université",
+      "candidates": 2488,
+      "graduates": 86,
+      "offer_rate": 14.2,
+      "employment_rate": 73.3
+    },
+    {
+      "name": "Université de Caen Normandie",
+      "candidates": 619,
+      "graduates": 33,
+      "offer_rate": 36.2,
+      "employment_rate": 54.5
+    },
+    {
+      "name": "Nantes Université",
+      "candidates": 1237,
+      "graduates": 57,
+      "offer_rate": 30.2,
+      "employment_rate": 50.9
+    },
+    {
+      "name": "Université Clermont Auvergne",
+      "candidates": 964,
+      "graduates": 61,
+      "offer_rate": 19.1,
+      "employment_rate": 72.1
+    },
+    {
+      "name": "Université Lumière - Lyon 2",
+      "candidates": 1427,
+      "graduates": 97,
+      "offer_rate": 16.1,
+      "employment_rate": 66.0
+    },
+    {
+      "name": "Sorbonne Université",
+      "candidates": 4920,
+      "graduates": 238,
+      "offer_rate": 20.4,
+      "employment_rate": 63.4
+    },
+    {
+      "name": "Université Paris Cité",
+      "candidates": 4269,
+      "graduates": 157,
+      "offer_rate": 10.4,
+      "employment_rate": 58.0
+    },
+    {
+      "name": "Université de Picardie Jules Verne",
+      "candidates": 221,
+      "graduates": 29,
+      "offer_rate": 12.2,
+      "employment_rate": 72.4
+    },
+    {
+      "name": "Université de Limoges",
+      "candidates": 356,
+      "graduates": 35,
+      "offer_rate": 32.0,
+      "employment_rate": 57.1
+    },
+    {
+      "name": "Université de Bordeaux",
+      "candidates": 2275,
+      "graduates": 97,
+      "offer_rate": 15.7,
+      "employment_rate": 62.9
+    },
+    {
+      "name": "Université de Lorraine",
+      "candidates": 1747,
+      "graduates": 109,
+      "offer_rate": 16.1,
+      "employment_rate": 40.4
+    },
+    {
+      "name": "Université d'Angers",
+      "candidates": 928,
+      "graduates": 22,
+      "offer_rate": 7.9,
+      "employment_rate": 72.7
+    },
+    {
+      "name": "Université de Lille",
+      "candidates": 2512,
+      "graduates": 61,
+      "offer_rate": 13.4,
+      "employment_rate": 68.9
+    },
+    {
+      "name": "Université de Pau et des Pays de l'Adour",
+      "candidates": 255,
+      "graduates": 30,
+      "offer_rate": 16.5,
+      "employment_rate": 73.3
+    },
+    {
+      "name": "Université de Strasbourg",
+      "candidates": 1196,
+      "graduates": 87,
+      "offer_rate": 10.5,
+      "employment_rate": 67.8
+    },
+    {
+      "name": "Le Mans Université",
+      "candidates": 498,
+      "graduates": 31,
+      "offer_rate": 13.7,
+      "employment_rate": 90.3
+    },
+    {
+      "name": "Avignon Université",
+      "candidates": 1010,
+      "graduates": 56,
+      "offer_rate": 22.1,
+      "employment_rate": 78.6
+    },
+    {
+      "name": "Université Paris-Est Créteil",
+      "candidates": 520,
+      "graduates": 26,
+      "offer_rate": 11.9,
+      "employment_rate": 76.9
+    },
+    {
+      "name": "Université Marie et Louis Pasteur",
+      "candidates": 549,
+      "graduates": 51,
+      "offer_rate": 27.1,
+      "employment_rate": 66.7
+    },
+    {
+      "name": "Université de Bretagne Occidentale",
+      "candidates": 969,
+      "graduates": 98,
+      "offer_rate": 27.5,
+      "employment_rate": 66.3
+    },
+    {
+      "name": "Université de Montpellier",
+      "candidates": 2774,
+      "graduates": 92,
+      "offer_rate": 12.1,
+      "employment_rate": 63.0
+    },
+    {
+      "name": "Institut polytechnique de Grenoble",
+      "candidates": 275,
+      "graduates": 67,
+      "offer_rate": 8.7,
+      "employment_rate": 70.1
+    },
+    {
+      "name": "Université Jean Monnet - Saint-Etienne",
+      "candidates": 285,
+      "graduates": 28,
+      "offer_rate": 26.7,
+      "employment_rate": 57.1
+    },
+    {
+      "name": "Université d'Orléans",
+      "candidates": 511,
+      "graduates": 43,
+      "offer_rate": 25.4,
+      "employment_rate": 67.4
+    },
+    {
+      "name": "Université d'Artois",
+      "candidates": 556,
+      "graduates": 37,
+      "offer_rate": 21.8,
+      "employment_rate": 70.3
+    },
+    {
+      "name": "Université Claude Bernard - Lyon 1",
+      "candidates": 1955,
+      "graduates": 105,
+      "offer_rate": 8.8,
+      "employment_rate": 67.6
+    },
+    {
+      "name": "Université de Rouen Normandie",
+      "candidates": 794,
+      "graduates": 25,
+      "offer_rate": 16.1,
+      "employment_rate": 80.0
+    },
+    {
+      "name": "Université Paris-Saclay",
+      "candidates": 5157,
+      "graduates": 132,
+      "offer_rate": 12.3,
+      "employment_rate": 56.1
+    },
+    {
+      "name": "Université Sorbonne Paris Nord",
+      "candidates": 1223,
+      "graduates": 57,
+      "offer_rate": 9.6,
+      "employment_rate": 63.2
+    },
+    {
+      "name": "Université Paris 8",
+      "candidates": 1821,
+      "graduates": 64,
+      "offer_rate": 10.4,
+      "employment_rate": 64.1
+    },
+    {
+      "name": "La Rochelle Université",
+      "candidates": 987,
+      "graduates": 35,
+      "offer_rate": 16.1,
+      "employment_rate": 74.3
+    },
+    {
+      "name": "Université de Toulouse",
+      "candidates": 3714,
+      "graduates": 109,
+      "offer_rate": 14.3,
+      "employment_rate": 63.3
+    },
+    {
+      "name": "Université Bretagne Sud",
+      "candidates": 279,
+      "graduates": 26,
+      "offer_rate": 31.2,
+      "employment_rate": 57.7
+    },
+    {
+      "name": "Université du Littoral Côte d'Opale",
+      "candidates": 265,
+      "graduates": 27,
+      "offer_rate": 16.6,
+      "employment_rate": 81.5
+    },
+    {
+      "name": "Institut national des sciences appliquées Hauts-de-France",
+      "candidates": 486,
+      "graduates": 61,
+      "offer_rate": 40.7,
+      "employment_rate": 57.4
+    },
+    {
+      "name": "Université de Haute-Alsace",
+      "candidates": 268,
+      "graduates": 20,
+      "offer_rate": 24.6,
+      "employment_rate": 50.0
+    },
+    {
+      "name": "Université Le Havre Normandie",
+      "candidates": 354,
+      "graduates": 29,
+      "offer_rate": 26.0,
+      "employment_rate": 72.4
+    },
+    {
+      "name": "Université Gustave Eiffel",
+      "candidates": 1201,
+      "graduates": 87,
+      "offer_rate": 7.1,
+      "employment_rate": 59.8
+    },
+    {
+      "name": "Université de Poitiers",
+      "candidates": 803,
+      "graduates": 32,
+      "offer_rate": 16.4,
+      "employment_rate": 78.1
+    },
+    {
+      "name": "Institut polytechnique de Paris",
+      "candidates": 1056,
+      "graduates": 41,
+      "offer_rate": 13.1,
+      "employment_rate": 63.4
+    },
+    {
+      "name": "Université Bourgogne Europe",
+      "candidates": 639,
+      "graduates": 63,
+      "offer_rate": 9.1,
+      "employment_rate": 66.7
+    },
+    {
+      "name": "Université de Rennes",
+      "candidates": 2466,
+      "graduates": 100,
+      "offer_rate": 9.8,
+      "employment_rate": 82.0
+    },
+    {
+      "name": "Université Grenoble Alpes",
+      "candidates": 1486,
+      "graduates": 76,
+      "offer_rate": 12.4,
+      "employment_rate": 68.4
+    },
+    {
+      "name": "Institut catholique de Lille",
+      "candidates": 46,
+      "graduates": 47,
+      "offer_rate": 58.7,
+      "employment_rate": 51.1
+    },
+    {
+      "name": "Université Savoie Mont Blanc",
+      "candidates": 458,
+      "graduates": 24,
+      "offer_rate": 13.1,
+      "employment_rate": 50.0
+    }
+  ]
+}
