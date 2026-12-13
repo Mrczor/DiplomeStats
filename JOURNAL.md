@@ -23,6 +23,7 @@ Données MonMaster (candidatures en master, session 2024), téléchargées le 20
 - Sélectivité : mesurer la sélectivité par le taux de proposition MonMaster (candidats ayant reçu une proposition / candidats, phase principale, session 2024), en sommant les parcours de chaque université avant de calculer le taux. Exclure les parcours en alternance, où la proposition dépend du contrat.
 - Sélectivité : relier les deux sources par l'identifiant de l'établissement (`id_paysage_actuel`) et vérifier les universités non trouvées (3 sur 49 : EURECOM, Paris Dauphine - PSL, Polytechnique Hauts-de-France).
 - Sélectivité : calculer Pearson et Spearman (Pearson sur les rangs, sans scipy), et un test de permutation (10 000 tirages) pour la p-value.
+- Reproductibilité (14 décembre 2026) : fixer les versions des paquets (pandas 3.1.2, requests 2.34.2, matplotlib 3.11.2), lancer toutes les étapes avec `src/run_all.py`, et vérifier les chiffres clés avec `src/check.py` (taux 2022 = 73,7 %, taux 2024 = 64,3 %, les deux parts de la décomposition s'additionnent). Pipeline relancé de zéro : mêmes résultats.
 
 ## Hypothèse
 - Mon intuition avant de regarder : l'informatique a plus baissé que la moyenne, mais sans écart énorme.
@@ -80,6 +81,7 @@ MonMaster data (master's applications, 2024 session), downloaded on 2026-12-13, 
 - Selectivity: measure it with the MonMaster offer rate (candidates who received an offer / candidates, main phase, 2024 session), summing each university's tracks before computing the rate. Leave out apprenticeship tracks, where the offer depends on the work contract.
 - Selectivity: join the two sources on the university identifier (`id_paysage_actuel`) and check the universities not found (3 of 49: EURECOM, Paris Dauphine - PSL, Polytechnique Hauts-de-France).
 - Selectivity: compute Pearson and Spearman (Pearson on ranks, without scipy), and a permutation test (10,000 shuffles) for the p-value.
+- Reproducibility (14 December 2026): pin package versions (pandas 3.1.2, requests 2.34.2, matplotlib 3.11.2), run every step with `src/run_all.py`, and check the key figures with `src/check.py` (2022 rate = 73.7%, 2024 rate = 64.3%, the two parts of the decomposition add up). Pipeline rerun from scratch: same results.
 
 ## Hypothesis
 - My guess before looking: computer science dropped more than the average, but not by a huge amount.
