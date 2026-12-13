@@ -8,7 +8,12 @@
 
 Analyse de l'insertion professionnelle des diplômés de master informatique, à partir des données ouvertes InserSup et MonMaster du ministère de l'Enseignement supérieur : évolution entre 2022 et 2024, apprentissage, universités et sélectivité.
 
-![Taux d'emploi salarié en France des diplômés de master informatique](reports/figures/employment_rate.png)
+[![Aperçu du site](reports/figures/site.png)](https://masters.miraczor.dev)
+
+## Méthodes et ce que j'ai appris
+- **Effet de composition (shift-share)** : séparer la baisse due aux taux d'emploi de celle due au changement de la part d'apprentis.
+- **Graphique en entonnoir (funnel plot)** : comparer 49 universités sans sur-interpréter les petits effectifs, grâce à des limites de confiance.
+- **Pipeline reproductible** : du téléchargement des données ouvertes (API) au site statique, en une commande, avec des vérifications automatiques.
 
 ## Résultats principaux
 Emploi salarié en France, 12 mois après le diplôme :
@@ -33,18 +38,10 @@ Sous Windows (PowerShell) :
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python src/download.py
-.venv\Scripts\python src/download_national.py
-.venv\Scripts\python src/download_monmaster.py
-.venv\Scripts\python src/plot.py
-.venv\Scripts\python src/compare.py
-.venv\Scripts\python src/rank_changes.py
-.venv\Scripts\python src/groups.py
-.venv\Scripts\python src/export_site.py
-.venv\Scripts\python src/export_universities.py
-.venv\Scripts\python src/composition.py
-.venv\Scripts\python src/selectivity.py
+.venv\Scripts\python src/run_all.py
 ```
+
+`run_all.py` lance les 11 étapes dans l'ordre, puis `check.py` vérifie que les chiffres clés sont bien retrouvés (taux 2022 et 2024, décomposition de l'effet de composition).
 
 ## Source
 [InserSup](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/) et [MonMaster](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-mon_master/), ministère de l'Enseignement supérieur, Licence Ouverte v2.0. Données InserSup téléchargées le 12 décembre 2026, données MonMaster le 13 décembre 2026.
@@ -58,6 +55,11 @@ python -m venv .venv
 **[Visit the website](https://masters.miraczor.dev/en)**
 
 An analysis of employment outcomes for computer science master's graduates, based on InserSup and MonMaster open data from the French Ministry of Higher Education: the change between 2022 and 2024, apprenticeships, universities and selectivity.
+
+## Methods and what I learned
+- **Composition effect (shift-share)**: separating the drop caused by employment rates from the one caused by the changing share of apprentices.
+- **Funnel plot**: comparing 49 universities without over-reading small numbers, using confidence limits.
+- **Reproducible pipeline**: from downloading open data (API) to a static website in one command, with automatic checks.
 
 ## Main findings
 Salaried employment in France, 12 months after graduation:
@@ -77,7 +79,7 @@ Salaried employment in France, 12 months after graduation:
 These figures do not count jobs abroad or self-employment, and they do not explain the causes of the drop. The method, decisions and limits are in the [journal](JOURNAL.md).
 
 ## Run the analysis
-Use the commands in the French section above.
+Use the commands in the French section above. `run_all.py` runs the 11 steps in order, then `check.py` confirms the key figures are found again (2022 and 2024 rates, composition decomposition).
 
 ## Source
 [InserSup](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/) and [MonMaster](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-mon_master/), French Ministry of Higher Education, Licence Ouverte v2.0. InserSup data downloaded on 12 December 2026, MonMaster data on 13 December 2026.
