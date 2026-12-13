@@ -258,9 +258,12 @@ summary {
   color: var(--accent);
 }
 
+details td:first-child {
+  white-space: normal;
+}
+
 details td:last-child,
 details th:last-child {
-  white-space: normal;
   text-align: left;
 }
 

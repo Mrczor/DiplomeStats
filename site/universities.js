@@ -18,6 +18,14 @@ const LABELS = {
   clearly_below: "nettement en dessous du taux national",
 };
 
+const SHORT_LABELS = {
+  within: "Dans la norme",
+  above: "Au-dessus (incertain)",
+  below: "En dessous (incertain)",
+  clearly_above: "Nettement au-dessus",
+  clearly_below: "Nettement en dessous",
+};
+
 const chart = document.querySelector("#funnel");
 const select = document.querySelector("#university");
 const result = document.querySelector("#university-result");
@@ -127,7 +135,7 @@ function fillTable() {
   const sorted = [...study.universities].sort((a, b) => b.rate - a.rate);
   for (const item of sorted) {
     const line = document.createElement("tr");
-    for (const text of [item.name, item.graduates, percent(item.rate), LABELS[item.status]]) {
+    for (const text of [item.name, item.graduates, percent(item.rate), SHORT_LABELS[item.status]]) {
       const cell = document.createElement("td");
       cell.textContent = text;
       line.append(cell);
