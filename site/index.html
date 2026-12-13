@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le master informatique garantit-il toujours un emploi ?</title>
   <meta name="description" content="Étude de l'insertion professionnelle des diplômés de master informatique en France entre 2022 et 2024 : évolution, apprentissage, universités et sélectivité, à partir des données InserSup et MonMaster.">
+  <link rel="alternate" hreflang="fr" href="https://masters.miraczor.dev/">
+  <link rel="alternate" hreflang="en" href="https://masters.miraczor.dev/en">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="lang-switch" aria-label="Langue">
+    <svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <a href="./" hreflang="fr" lang="fr" title="Version française" aria-current="page">FR</a>
+    <a href="en.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+  <div class="paper">
   <header class="cover">
     <p class="kicker">Étude · Données ouvertes InserSup</p>
-    <h1>Le master informatique garantit-il toujours un emploi ?</h1>
+    <div class="title">
+      <img class="logo" src="favicon.svg" alt="" width="72" height="72">
+      <h1>Le master informatique garantit-il toujours un emploi ?</h1>
+    </div>
     <p class="subtitle">Ce qui a changé entre 2022 et 2024, et ce qui fait (ou non) la différence&nbsp;: apprentissage, université, sélectivité.</p>
     <p class="byline">Miraç Zor · Décembre 2026 · <a href="https://github.com/Mrczor/DiplomeStats">Code source</a></p>
   </header>
@@ -211,7 +223,7 @@
         </p>
         <p>
           La figure 2 tient compte de la taille de chaque master. Chaque point est une université. La
-          zone bleue montre jusqu'où une université «&nbsp;moyenne&nbsp;» peut s'écarter du taux national
+          zone ombrée montre jusqu'où une université «&nbsp;moyenne&nbsp;» peut s'écarter du taux national
           par simple hasard. Elle est large pour les petits masters et se resserre pour les grands,
           d'où sa forme d'entonnoir. Seuls les points situés hors de cette zone peuvent être
           considérés comme différents.
@@ -451,13 +463,15 @@
     </main>
   </div>
 
-  <footer>
-    <p>
-      Source&nbsp;: InserSup, ministère de l'Enseignement supérieur, Licence Ouverte v2.0.
-      Données téléchargées le 12 décembre 2026.
-    </p>
-  </footer>
+    <footer>
+      <p>
+        Sources&nbsp;: InserSup et MonMaster, ministère de l'Enseignement supérieur, Licence Ouverte v2.0.
+        Données téléchargées les 12 et 13 décembre 2026.
+      </p>
+    </footer>
+  </div>
 
+  <script type="module" src="language.js"></script>
   <script type="module" src="app.js"></script>
   <script type="module" src="universities.js"></script>
   <script type="module" src="composition.js"></script>

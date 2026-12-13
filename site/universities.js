@@ -1,40 +1,74 @@
 import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
+import { LANG, percent } from "./i18n.js";
 
 const Z_95 = 1.96;
 const Z_998 = 3.09;
-const ACCENT = "#2a78d6";
+const ACCENT = "#123b36";
 const COLORS = {
-  within: "#b8bfcc",
-  above: "#596275",
-  below: "#596275",
+  within: "#cbd0d9",
+  above: "#8d96a7",
+  below: "#8d96a7",
   clearly_above: ACCENT,
   clearly_below: ACCENT,
 };
-const LABELS = {
-  within: "dans la norme",
-  above: "au-dessus du taux national, mais l'écart peut encore venir du hasard",
-  below: "en dessous du taux national, mais l'écart peut encore venir du hasard",
-  clearly_above: "nettement au-dessus du taux national",
-  clearly_below: "nettement en dessous du taux national",
-};
-
-const SHORT_LABELS = {
-  within: "Dans la norme",
-  above: "Au-dessus (incertain)",
-  below: "En dessous (incertain)",
-  clearly_above: "Nettement au-dessus",
-  clearly_below: "Nettement en dessous",
-};
+const TEXT = {
+  fr: {
+    labels: {
+      within: "dans la norme",
+      above: "au-dessus du taux national, mais l'écart peut encore venir du hasard",
+      below: "en dessous du taux national, mais l'écart peut encore venir du hasard",
+      clearly_above: "nettement au-dessus du taux national",
+      clearly_below: "nettement en dessous du taux national",
+    },
+    short: {
+      within: "Dans la norme",
+      above: "Au-dessus (incertain)",
+      below: "En dessous (incertain)",
+      clearly_above: "Nettement au-dessus",
+      clearly_below: "Nettement en dessous",
+    },
+    aria: "Graphique en entonnoir : taux d'emploi des universités selon leur nombre de diplômés",
+    xLabel: "Nombre de diplômés en 2024",
+    yLabel: "Taux d'emploi (%)",
+    national: (rate) => `Taux national : ${rate}`,
+    tip: (rate, graduates) => `${rate} · ${graduates} diplômés`,
+    describe: (name, rate, graduates, label) =>
+      `${name} : ${rate} des ${graduates} diplômés de 2024 en emploi salarié en France à 12 mois, soit ${label}.`,
+    choose: "Choisissez une université",
+    error: "Impossible de charger les données des universités.",
+  },
+  en: {
+    labels: {
+      within: "within the expected range",
+      above: "above the national rate, but the gap could still be chance",
+      below: "below the national rate, but the gap could still be chance",
+      clearly_above: "clearly above the national rate",
+      clearly_below: "clearly below the national rate",
+    },
+    short: {
+      within: "Within range",
+      above: "Above (uncertain)",
+      below: "Below (uncertain)",
+      clearly_above: "Clearly above",
+      clearly_below: "Clearly below",
+    },
+    aria: "Funnel plot: employment rate of each university by number of graduates",
+    xLabel: "Number of graduates in 2024",
+    yLabel: "Employment rate (%)",
+    national: (rate) => `National rate: ${rate}`,
+    tip: (rate, graduates) => `${rate} · ${graduates} graduates`,
+    describe: (name, rate, graduates, label) =>
+      `${name}: ${rate} of the ${graduates} graduates of 2024 in salaried employment in France after 12 months, which is ${label}.`,
+    choose: "Choose a university",
+    error: "The university data could not be loaded.",
+  },
+}[LANG];
 
 const chart = document.querySelector("#funnel");
 const select = document.querySelector("#university");
 const result = document.querySelector("#university-result");
 const tableBody = document.querySelector("#university-rows");
 let study = null;
-
-function percent(value) {
-  return `${value.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
-}
 
 function funnelBand(nationalRate, maxGraduates) {
   const p = nationalRate / 100;
@@ -68,15 +102,15 @@ function drawFunnel(selectedName) {
       marginBottom: 48,
       clip: true,
       style: { fontSize: "13px" },
-      ariaLabel: "Graphique en entonnoir : taux d'emploi des universités selon leur nombre de diplômés",
+      ariaLabel: TEXT.aria,
       x: {
         domain: [0, maxGraduates],
-        label: "Nombre de diplômés en 2024",
+        label: TEXT.xLabel,
         labelAnchor: "center",
         labelArrow: "none",
         labelOffset: 40,
       },
-      y: { domain: [0, 100], grid: true, label: "Taux d'emploi (%)" },
+      y: { domain: [0, 100], grid: true, label: TEXT.yLabel },
       marks: [
         Plot.areaY(band, { x: "n", y1: "low95", y2: "high95", fill: ACCENT, fillOpacity: 0.08 }),
         Plot.line(band, { x: "n", y: "low998", stroke: "#6b7280", strokeDasharray: "4 4" }),
@@ -85,7 +119,7 @@ function drawFunnel(selectedName) {
         Plot.text([study.national_rate], {
           x: maxGraduates,
           y: (value) => value,
-          text: () => `Taux national : ${percent(study.national_rate)}`,
+          text: () => TEXT.national(percent(study.national_rate)),
           textAnchor: "end",
           dy: -8,
           fill: "#1d2433",
@@ -112,7 +146,7 @@ function drawFunnel(selectedName) {
           Plot.pointer({
             x: "graduates",
             y: "rate",
-            title: (item) => `${item.name}\n${percent(item.rate)} · ${item.graduates} diplômés`,
+            title: (item) => `${item.name}\n${TEXT.tip(percent(item.rate), item.graduates)}`,
           })
         ),
       ],
@@ -126,16 +160,14 @@ function describe(name) {
     result.textContent = "";
     return;
   }
-  result.textContent =
-    `${item.name} : ${percent(item.rate)} des ${item.graduates} diplômés de 2024 ` +
-    `en emploi salarié en France à 12 mois, soit ${LABELS[item.status]}.`;
+  result.textContent = TEXT.describe(item.name, percent(item.rate), item.graduates, TEXT.labels[item.status]);
 }
 
 function fillTable() {
   const sorted = [...study.universities].sort((a, b) => b.rate - a.rate);
   for (const item of sorted) {
     const line = document.createElement("tr");
-    for (const text of [item.name, item.graduates, percent(item.rate), SHORT_LABELS[item.status]]) {
+    for (const text of [item.name, item.graduates, percent(item.rate), TEXT.short[item.status]]) {
       const cell = document.createElement("td");
       cell.textContent = text;
       line.append(cell);
@@ -155,7 +187,7 @@ async function start() {
   study = await response.json();
 
   const names = study.universities.map((item) => item.name).sort((a, b) => a.localeCompare(b, "fr"));
-  select.append(new Option("Choisissez une université", ""));
+  select.append(new Option(TEXT.choose, ""));
   for (const name of names) {
     select.append(new Option(name, name));
   }
@@ -176,5 +208,5 @@ window.addEventListener("resize", () => {
 
 start().catch((error) => {
   console.error(error);
-  result.textContent = "Impossible de charger les données des universités.";
+  result.textContent = TEXT.error;
 });

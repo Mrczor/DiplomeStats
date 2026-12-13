@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is a master's in computer science still a job guarantee in France?</title>
+  <meta name="description" content="A study of employment outcomes for computer science master's graduates in France between 2022 and 2024: the change, apprenticeships, universities and selectivity, based on InserSup and MonMaster open data.">
+  <link rel="alternate" hreflang="fr" href="https://masters.miraczor.dev/">
+  <link rel="alternate" hreflang="en" href="https://masters.miraczor.dev/en">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="lang-switch" aria-label="Language">
+    <svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <a href="./" hreflang="fr" lang="fr" title="Version française">FR</a>
+    <a href="en.html" hreflang="en" lang="en" title="English version" aria-current="page">EN</a>
+  </nav>
+  <div class="paper">
+  <header class="cover">
+    <p class="kicker">Study · InserSup open data</p>
+    <div class="title">
+      <img class="logo" src="favicon.svg" alt="" width="72" height="72">
+      <h1>Is a master's in computer science still a job guarantee in France?</h1>
+    </div>
+    <p class="subtitle">What changed between 2022 and 2024, and what makes (or does not make) a difference: apprenticeships, universities, selectivity.</p>
+    <p class="byline">Miraç Zor · December 2026 · <a href="https://github.com/Mrczor/DiplomeStats">Source code</a></p>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#resume">Abstract</a></li>
+        <li><a href="#introduction">1. Introduction</a></li>
+        <li><a href="#donnees">2. Data and method</a></li>
+        <li><a href="#resultats">3. Results</a></li>
+        <li><a href="#limites">4. Limits</a></li>
+        <li><a href="#conclusion">5. Conclusion</a></li>
+        <li><a href="#annexe">Appendix</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="resume" class="abstract">
+        <h2>Abstract</h2>
+        <p>
+          Between the 2022 and 2024 graduating classes, the share of computer science master's
+          graduates in salaried employment in France one year after graduation fell from 73.7% to
+          64.3%. Over the same period, all master's degrees together lost only 3.9 points. Computer
+          science, which used to do better than average, is now slightly below it. Apprentices keep a
+          clear advantage, but they were affected too. The choice of university matters less than
+          one might think: only 3 universities out of 49 stand out clearly, and the most selective
+          master's degrees do only a little better than the others.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat-value">−9.4 pts</p>
+            <p class="stat-label">Computer science master's, from 2022 to 2024</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">−3.9 pts</p>
+            <p class="stat-label">All master's degrees, same period</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">49.9%</p>
+            <p class="stat-label">2024 computer science graduates in salaried employment six months after graduation</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="introduction">
+        <h2>1. Introduction</h2>
+        <p>
+          For years, a master's in computer science had a reputation for opening the door to a job
+          almost every time. The recent difficulties in hiring junior tech profiles raise a simple
+          question: is that reputation still true?
+        </p>
+        <p>
+          This study answers four questions. Did graduate employment change between 2022 and 2024? Is
+          the change specific to computer science? Who was least affected? And, for a student, does
+          the choice of university or of a selective master's make any difference?
+        </p>
+      </section>
+
+      <section id="donnees">
+        <h2>2. Data and method</h2>
+        <p>
+          The data come from the
+          <a href="https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/">InserSup</a>
+          system of the French Ministry of Higher Education. It is not a survey: the ministry links
+          student enrolment records with employers' social security declarations. The figures
+          therefore cover almost all graduates, not a sample of respondents.
+        </p>
+        <p>
+          The main indicator is the share of graduates in <strong>salaried employment in France</strong>
+          12 months after graduation. We compare rates rather than counts, because the number of
+          graduates changes every year. Only graduates are included, and only master's degrees with at
+          least 500 graduates are compared with each other. For every change, we compute a 95% margin
+          of error (see the <a href="#annexe">appendix</a>).
+        </p>
+        <p>
+          French master's degrees are named by their field, called a <em>mention</em>. These names
+          are left in French in the charts, as they appear in the official data.
+        </p>
+      </section>
+
+      <section id="resultats">
+        <h2>3. Results</h2>
+
+        <h3>3.1 Computer science has lost its advantage</h3>
+        <p>
+          In 2022, computer science graduates were in salaried employment in France 4.7 points more
+          often than the average master's graduate. In 2024, they are 0.9 points below. This drop of
+          9.4 points is well beyond its margin of error (±2.2 points). It is even sharper shortly after
+          graduation: at six months, the rate falls from 63.1% to 49.9%. At 18 months, the gap narrows
+          but does not disappear (74.3% against 66.2%).
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 1.</strong> Salaried employment rate in France 12 months after graduation,
+            by graduating year. Choose a master's to compare it with the average.
+          </figcaption>
+
+          <label for="master">Master's</label>
+          <select id="master"></select>
+
+          <p class="legend">
+            <span class="key"></span><span id="legend-name"></span>
+            <span class="key average"></span>Average of all master's degrees
+          </p>
+          <div id="chart"></div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Graduates</th>
+                <th>Employment rate</th>
+                <th>Gap with the average</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+
+          <p class="note">
+            When a master's has few graduates, its rate can vary a lot by chance. Source: InserSup.
+          </p>
+        </figure>
+
+        <h3>3.2 Computer science is not the only field affected</h3>
+        <p>
+          Among the 45 master's degrees with at least 500 graduates, 19 show a clear drop between 2022
+          and 2024, and none shows a clear rise. MIAGE, a field close to computer science, fell almost
+          as much (−8.9 points). The drop in computer science is therefore among the largest, without
+          being exceptional: it is part of a wider slowdown.
+        </p>
+
+        <h3>3.3 Who was least affected?</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>
+              <strong>Table 1.</strong> Salaried employment rate in France at 12 months, computer science master's.
+            </caption>
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>2022</th>
+                <th>2024</th>
+                <th>Change</th>
+                <th>Margin of error</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Apprentices</td><td>81.1%</td><td>73.5%</td><td>−7.6 pts</td><td>±3.6</td></tr>
+              <tr><td>Other graduates</td><td>71.1%</td><td>59.7%</td><td>−11.3 pts</td><td>±2.7</td></tr>
+              <tr><td>Men</td><td>75.0%</td><td>64.1%</td><td>−10.9 pts</td><td>±2.5</td></tr>
+              <tr><td>Women</td><td>69.0%</td><td>65.0%</td><td>−4.1 pts</td><td>±4.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Apprentices keep a clear advantage: in 2024, 73.5% are in salaried employment in France,
+          against 59.7% of other graduates. Yet their rate fell too. It seems to have fallen less than
+          that of the others, but the difference between the two drops (3.7 points) is within the
+          margin of error (±4.5): we cannot say that apprenticeship protected graduates from the drop.
+        </p>
+        <p>
+          The gap between men and women has closed. Men were 6 points ahead in 2022; in 2024, both
+          groups are at the same level. It is not that women's situation improved: men's situation got
+          worse.
+        </p>
+
+        <aside class="box">
+          <h4>Does apprenticeship cause employment?</h4>
+          <p>
+            Not necessarily. Apprentices are not chosen at random: a company selected them. If
+            companies pick the candidates who already had the best chances of finding a job, these
+            students might have found a position even without an apprenticeship. This is called
+            <strong>selection bias</strong>.
+          </p>
+          <p>
+            Two other explanations remain possible. Apprenticeship gives work experience that
+            reassures recruiters. And many apprentices are hired by the company that trained them.
+          </p>
+          <p>
+            These data cannot tell these explanations apart. We would need to compare students who
+            were similar before starting their master's, only some of whom did an apprenticeship. The
+            careful conclusion is therefore: <em>apprentices are more often employed</em>, not
+            <em>apprenticeship gets you a job</em>.
+          </p>
+        </aside>
+
+        <h3>3.4 Are some universities really different?</h3>
+        <p>
+          Ranking universities by employment rate would be misleading. In a master's with 30
+          graduates, three people more or less in employment move the rate by 10 points. A simple
+          ranking would therefore put mostly small programmes at the top and the bottom, by chance.
+        </p>
+        <p>
+          Figure 2 takes the size of each master's into account. Each dot is a university. The shaded
+          area shows how far an "average" university can stray from the national rate by chance alone.
+          It is wide for small master's degrees and narrows for large ones, hence its funnel shape.
+          Only dots outside this area can be considered different.
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 2.</strong> Salaried employment rate in France at 12 months of the 2024
+            graduates of the computer science master's, by university, against the number of graduates.
+          </figcaption>
+
+          <label for="university">Find a university</label>
+          <select id="university"></select>
+          <p id="university-result" class="result" aria-live="polite"></p>
+
+          <ul class="legend funnel-legend">
+            <li><span class="swatch band"></span>Possible gap by chance (95%)</li>
+            <li><span class="key limit"></span>Strict limit (99.8%)</li>
+            <li><span class="dot within"></span>Within range</li>
+            <li><span class="dot outside"></span>Outside the 95% area</li>
+            <li><span class="dot clear"></span>Beyond the strict limit</li>
+          </ul>
+          <div id="funnel"></div>
+
+          <details>
+            <summary>See all universities</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>University</th>
+                    <th>Graduates</th>
+                    <th>Employment rate</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="university-rows"></tbody>
+              </table>
+            </div>
+          </details>
+
+          <p class="note">
+            Universities with fewer than 20 graduates in 2024 are not shown, because their results
+            are published for two graduating years combined. Source: InserSup.
+          </p>
+        </figure>
+
+        <p>
+          Of 49 universities, 41 stay within the expected area. Eight fall outside it, when about two
+          or three would by chance alone. Only three go beyond the strict limit: Université de Rennes
+          above (82.0%), Université de Lorraine (40.4%) and Université Côte d'Azur (37.0%) below. For
+          the great majority of students, the choice of university therefore matters less than a
+          ranking would suggest.
+        </p>
+
+        <aside class="box">
+          <h4>Why are rates low near the borders?</h4>
+          <p>
+            Several universities with low rates are close to a border: Lorraine (Luxembourg), Côte
+            d'Azur and EURECOM (Monaco), Haute-Alsace (Switzerland), Savoie Mont Blanc (Geneva). Yet
+            the indicator only counts <strong>salaried employment in France</strong>. A graduate from
+            Nancy who works in Luxembourg therefore appears as "not in salaried employment in France".
+          </p>
+          <p>
+            This is a hypothesis, not a conclusion. Strasbourg, close to Germany, stays within the
+            average, and the open data do not give employment abroad by university. But it is a
+            reminder of an important rule: before interpreting a gap, ask what the indicator really
+            measures.
+          </p>
+        </aside>
+
+        <h3>3.5 Does the average hide a larger drop?</h3>
+        <p>
+          An average can change even if no group changes, simply because the weight of the groups
+          changes. The share of apprentices among computer science graduates rose from 26.7% in 2022
+          to 33.3% in 2024. As apprentices have a higher employment rate, their growing weight may
+          have propped up the average.
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 3.</strong> Breakdown of the change in the salaried employment rate in
+            France at 12 months, computer science master's, from 2022 to 2024 (in points).
+          </figcaption>
+          <div class="equation" id="composition-equation">
+            <div class="term">
+              <p class="term-value" data-value="within">–</p>
+              <p class="term-label">Change within the groups</p>
+            </div>
+            <p class="operator" aria-hidden="true">+</p>
+            <div class="term">
+              <p class="term-value" data-value="mix">–</p>
+              <p class="term-label">Change in the share of apprentices</p>
+            </div>
+            <p class="operator" aria-hidden="true">=</p>
+            <div class="term total">
+              <p class="term-value" data-value="total">–</p>
+              <p class="term-label">Observed change</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>
+                <strong>Table 2.</strong> Share and employment rate of each group.
+              </caption>
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th>Share 2022</th>
+                  <th>Share 2024</th>
+                  <th>Rate 2022</th>
+                  <th>Rate 2024</th>
+                </tr>
+              </thead>
+              <tbody id="composition-rows"></tbody>
+            </table>
+          </div>
+        </figure>
+
+        <p>
+          The effect exists, but it is modest. Within the groups, the rate fell by 10.2 points. The
+          rising share of apprentices added back 0.8 points, giving the observed drop of 9.4 points.
+          In other words, if the share of apprentices had stayed at its 2022 level, the drop would
+          have been a little larger. Each group therefore did slightly worse than the average shows.
+        </p>
+        <p class="note">
+          Method: each share is weighted by the average of the two years (symmetric decomposition), so
+          that the two effects add up exactly. The calculation only accounts for apprenticeship; other
+          changes in the mix (share of women, of international students) are not taken into account.
+        </p>
+
+        <h3>3.6 Do the most selective master's degrees lead to employment more often?</h3>
+        <p>
+          The MonMaster platform publishes, for each programme, the number of applicants and the
+          number who received an admission offer. The <strong>offer rate</strong> measures
+          selectivity: the lower it is, the harder it is to get in. In computer science, it is often
+          close to 15%, or about one offer for every six or seven applicants. Figure 4 compares it with
+          the employment rate of each university's graduates.
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 4.</strong> Salaried employment rate in France at 12 months (2024 graduates)
+            against the MonMaster offer rate (2024 session), computer science master's, by university.
+            The dashed line shows the average trend.
+          </figcaption>
+          <p id="selectivity-summary" class="result"></p>
+          <div id="selectivity"></div>
+          <p class="note">
+            Offer rate in the main admission phase, excluding apprenticeship tracks. 46 universities
+            appear in both sources. Sources: MonMaster, InserSup.
+          </p>
+        </figure>
+
+        <p>
+          The trend goes in the expected direction: the most selective universities have a slightly
+          higher employment rate. But the link is weak. A correlation of −0.34 means that selectivity
+          explains only about 12% of the differences between universities. It is even weaker when
+          comparing ranks rather than values (−0.25), which shows that part of the link comes from a
+          few universities. Highly sought-after universities such as Paris-Saclay (12% offers) remain
+          below average (56% employment).
+        </p>
+
+        <aside class="box">
+          <h4>Selectivity or quality of teaching?</h4>
+          <p>
+            Even if the link were stronger, it would not prove that the teaching is better. A
+            selective master's recruits students who already had strong records: this is the same
+            <strong>selection bias</strong> as for apprenticeships.
+          </p>
+          <p>
+            Two other precautions apply. The 2024 MonMaster applicants are not the 2024 graduates, who
+            started their master's in 2022: we assume that a university's selectivity changes little
+            from one year to the next. And a low offer rate can also reflect how popular a university
+            is, since the same student often applies to many master's degrees.
+          </p>
+        </aside>
+      </section>
+
+      <section id="limites">
+        <h2>4. Limits</h2>
+        <ul>
+          <li>
+            Jobs abroad and self-employment are not counted. "Not in salaried employment in France"
+            therefore does not mean "unemployed".
+          </li>
+          <li>
+            The data describe what changed, not why. Artificial intelligence, the economic climate
+            or the fall in junior hiring remain hypotheses.
+          </li>
+          <li>
+            Salaries for the 2023 and 2024 graduating classes have not been published yet.
+          </li>
+          <li>
+            The 2019 rate for all master's degrees is abnormally low. It is left out until this
+            anomaly is explained.
+          </li>
+        </ul>
+      </section>
+
+      <section id="conclusion">
+        <h2>5. Conclusion</h2>
+        <p>
+          A master's in computer science still leads to employment for most graduates, but it no
+          longer guarantees an advantage over other master's degrees. Between 2022 and 2024, it lost
+          more ground than the average, especially in the first months after graduation. For a
+          student, apprenticeship is still associated with better outcomes, though we cannot say it is
+          the cause.
+        </p>
+        <p>
+          The choice of university matters less than one might think: most universities are within
+          the expected range, and the most selective master's degrees do only a little better than
+          the others. Finally, some low rates near the borders are a reminder that an indicator only
+          measures what it was designed for: here, salaried employment in France.
+        </p>
+      </section>
+
+      <section id="annexe">
+        <h2>Appendix: the margin of error</h2>
+        <p>
+          Even if the real chances of finding a job did not change, the observed rate would vary a
+          little from one graduating class to the next, simply by chance. This variation is larger
+          when the group is small.
+        </p>
+        <p>
+          For a rate <em>p</em> measured on <em>n</em> graduates, the variation due to chance is
+          about √(<em>p</em>(1&nbsp;−&nbsp;<em>p</em>)&nbsp;/&nbsp;<em>n</em>). For a change between
+          two graduating classes, we combine both variations, then multiply by 1.96 to get a 95%
+          margin. A change is called <strong>clear</strong> when it is larger than this margin.
+        </p>
+      </section>
+    </main>
+  </div>
+
+    <footer>
+      <p>
+        Sources: InserSup and MonMaster, French Ministry of Higher Education, Licence Ouverte v2.0.
+        Data downloaded on 12 and 13 December 2026.
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="language.js"></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="universities.js"></script>
+  <script type="module" src="composition.js"></script>
+  <script type="module" src="selectivity.js"></script>
+</body>
+</html>

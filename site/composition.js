@@ -1,16 +1,9 @@
-const GROUP_NAMES = {
-  apprentices: "Apprentis",
-  others: "Autres diplômés",
-};
+import { LANG, percent, points } from "./i18n.js";
 
-function number(value, options = {}) {
-  return value.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1, ...options });
-}
-
-function points(value) {
-  const unit = Math.abs(value) < 2 ? "pt" : "pts";
-  return `${number(value, { signDisplay: "exceptZero" })} ${unit}`;
-}
+const TEXT = {
+  fr: { apprentices: "Apprentis", others: "Autres diplômés", error: "Impossible de charger les données." },
+  en: { apprentices: "Apprentices", others: "Other graduates", error: "The data could not be loaded." },
+}[LANG];
 
 async function start() {
   const response = await fetch("data/composition.json");
@@ -25,11 +18,11 @@ async function start() {
   for (const group of composition.groups) {
     const line = document.createElement("tr");
     const cells = [
-      GROUP_NAMES[group.group] ?? group.group,
-      `${number(group.share_2022)} %`,
-      `${number(group.share_2024)} %`,
-      `${number(group.rate_2022)} %`,
-      `${number(group.rate_2024)} %`,
+      TEXT[group.group] ?? group.group,
+      percent(group.share_2022),
+      percent(group.share_2024),
+      percent(group.rate_2022),
+      percent(group.rate_2024),
     ];
     for (const text of cells) {
       const cell = document.createElement("td");
@@ -43,5 +36,5 @@ async function start() {
 start().catch((error) => {
   console.error(error);
   document.querySelector("#composition-rows").innerHTML =
-    '<tr><td colspan="5">Impossible de charger les données.</td></tr>';
+    `<tr><td colspan="5">${TEXT.error}</td></tr>`;
 });

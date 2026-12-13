@@ -55,7 +55,7 @@ python -m venv .venv
 
 **Is a master's in computer science still a job guarantee in France?**
 
-**[Visit the website](https://masters.miraczor.dev)**
+**[Visit the website](https://masters.miraczor.dev/en)**
 
 An analysis of employment outcomes for computer science master's graduates, based on InserSup and MonMaster open data from the French Ministry of Higher Education: the change between 2022 and 2024, apprenticeships, universities and selectivity.
 

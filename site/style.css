@@ -3,8 +3,10 @@
   --muted: #596275;
   --line: #dde1e8;
   --surface: #ffffff;
-  --background: #f6f7f9;
-  --accent: #2a78d6;
+  --background: #eaf2ee;
+  --grid: rgba(18, 59, 54, 0.07);
+  --panel: #f4f7f5;
+  --accent: #123b36;
 }
 
 * {
@@ -21,7 +23,12 @@ body {
   font-size: 1.125rem;
   line-height: 1.7;
   color: var(--text);
-  background: var(--background);
+  /* Graph paper: two sets of thin lines, one horizontal and one vertical, every 24px */
+  background-color: var(--background);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 h1,
@@ -48,10 +55,56 @@ a {
 
 /* Cover */
 
+/* Language switch, top right of the page */
+.lang-switch {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 4px 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+}
+
+.lang-switch .globe {
+  margin-right: 4px;
+  color: var(--muted);
+}
+
+.lang-switch a {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.lang-switch a:hover {
+  color: var(--accent);
+}
+
+.lang-switch a[aria-current="page"] {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+/* The title and the reading area sit on one white sheet of paper above the grid,
+   with two squares (48px) of grid visible above and below it */
+.paper {
+  max-width: 856px;
+  min-height: calc(100vh - 96px);
+  margin: 48px auto;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(18, 59, 54, 0.08);
+}
+
 .cover {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 72px 20px 40px;
+  padding: 72px 48px 40px;
 }
 
 .kicker {
@@ -69,6 +122,32 @@ h1 {
   line-height: 1.15;
 }
 
+/* The logo hangs to the left of the title, so the text stays aligned with the column */
+.title {
+  position: relative;
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 48px);
+  width: 80px;
+  height: 80px;
+  transform: translateY(-50%);
+}
+
+/* Not enough room on the left: show it above the title instead */
+@media (max-width: 1040px) {
+  .logo {
+    position: static;
+    display: block;
+    width: 54px;
+    height: 54px;
+    margin: 16px 0 4px;
+    transform: none;
+  }
+}
+
 .subtitle {
   margin: 0 0 24px;
   font-size: 1.25rem;
@@ -84,9 +163,7 @@ h1 {
 /* Layout */
 
 .layout {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 48px 48px;
 }
 
 .toc {
@@ -114,7 +191,7 @@ h3 {
 .abstract {
   padding: 8px 28px 28px;
   border-left: 4px solid var(--accent);
-  background: var(--surface);
+  background: var(--panel);
 }
 
 .abstract h2 {
@@ -149,7 +226,7 @@ h3 {
 figure {
   margin: 32px 0;
   padding: 24px;
-  background: var(--surface);
+  background: var(--panel);
 }
 
 figcaption,
@@ -264,7 +341,7 @@ select {
 .swatch.band {
   width: 18px;
   height: 12px;
-  background: rgba(42, 120, 214, 0.15);
+  background: rgba(18, 59, 54, 0.15);
 }
 
 .key.limit {
@@ -279,11 +356,11 @@ select {
 }
 
 .dot.within {
-  background: #b8bfcc;
+  background: #cbd0d9;
 }
 
 .dot.outside {
-  background: #596275;
+  background: #8d96a7;
 }
 
 .dot.clear {
@@ -321,7 +398,6 @@ table {
   border-collapse: collapse;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  background: var(--surface);
 }
 
 .table-wrap table {
@@ -354,7 +430,7 @@ td:first-child {
   padding: 4px 28px 12px;
   border: 1px solid var(--line);
   border-top: 4px solid var(--muted);
-  background: var(--surface);
+  background: var(--panel);
 }
 
 .box h4 {
@@ -363,10 +439,10 @@ td:first-child {
 
 /* Footer */
 
+/* The footer is the last part of the sheet of paper */
 footer {
-  max-width: 760px;
-  margin: 64px auto 0;
-  padding: 24px 20px 48px;
+  margin: 16px 48px 0;
+  padding: 24px 0 48px;
   border-top: 1px solid var(--line);
   font-size: 0.9rem;
   color: var(--muted);
@@ -379,8 +455,28 @@ footer {
     font-size: 1.05rem;
   }
 
+  /* No room to spare on phones: the sheet fills the screen */
+  .paper {
+    min-height: 100vh;
+    margin: 0;
+  }
+
   .cover {
-    padding-top: 40px;
+    padding: 72px 20px 40px;
+  }
+
+  .layout {
+    padding: 0 20px 32px;
+  }
+
+  footer {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .lang-switch {
+    top: 16px;
+    right: 16px;
   }
 
   .abstract,
@@ -422,12 +518,18 @@ footer {
 
 /* Wide screens: sticky table of contents */
 
-@media (min-width: 1180px) {
+@media (min-width: 1216px) {
   .layout {
     display: grid;
     grid-template-columns: 200px 760px;
     gap: 48px;
-    max-width: 1048px;
+    padding-left: 96px;
+    padding-right: 96px;
+  }
+
+  /* 96px (four squares) of white on each side: 96 + 200 + 48 + 760 + 96 */
+  .paper {
+    max-width: 1200px;
   }
 
   .toc {
@@ -463,9 +565,28 @@ footer {
     color: var(--accent);
   }
 
-  .cover,
+  /* Align the title with the text column: 96px margin + 200px contents + 48px gap */
+  .cover {
+    padding-left: 344px;
+    padding-right: 96px;
+  }
+
   footer {
-    max-width: 1048px;
-    padding-left: 268px;
+    margin-left: 344px;
+    margin-right: 96px;
+  }
+
+  /* Enough empty space on the right: keep the language switch visible while reading */
+  .lang-switch {
+    position: fixed;
+    z-index: 10;
+  }
+
+  /* Centre the logo in the table of contents column (200px wide, 48px gap):
+     its centre is 100 + 48 = 148px left of the title, minus half the logo (46px) */
+  .logo {
+    right: calc(100% + 102px);
+    width: 92px;
+    height: 92px;
   }
 }
