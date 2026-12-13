@@ -4,42 +4,259 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le master informatique garantit-il toujours un emploi ?</title>
+  <meta name="description" content="Étude de l'insertion professionnelle des diplômés de master informatique en France entre 2022 et 2024, à partir des données InserSup.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+  <header class="cover">
+    <p class="kicker">Étude · Données ouvertes InserSup</p>
     <h1>Le master informatique garantit-il toujours un emploi ?</h1>
-    <p class="intro">
-      Entre les diplômés de 2022 et ceux de 2024, l'informatique est passée
-      au-dessous de la moyenne des masters. Comparez votre filière.
+    <p class="subtitle">L'insertion des diplômés de 2022 et de 2024, comparée à celle de l'ensemble des masters.</p>
+    <p class="byline">Miraç Zor · Décembre 2026 · <a href="https://github.com/Mrczor/DiplomeStats">Code source</a></p>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Sommaire">
+      <p class="toc-title">Sommaire</p>
+      <ol>
+        <li><a href="#resume">Résumé</a></li>
+        <li><a href="#introduction">1. Introduction</a></li>
+        <li><a href="#donnees">2. Données et méthode</a></li>
+        <li><a href="#resultats">3. Résultats</a></li>
+        <li><a href="#limites">4. Limites</a></li>
+        <li><a href="#conclusion">5. Conclusion</a></li>
+        <li><a href="#annexe">Annexe</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="resume" class="abstract">
+        <h2>Résumé</h2>
+        <p>
+          Entre les promotions 2022 et 2024, la part des diplômés de master informatique en emploi
+          salarié en France un an après le diplôme est passée de 73,7&nbsp;% à 64,3&nbsp;%. Sur la même
+          période, l'ensemble des masters n'a perdu que 3,9 points. L'informatique, qui faisait mieux
+          que la moyenne, se retrouve légèrement en dessous. Les apprentis gardent un net avantage,
+          mais eux aussi ont été touchés.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat-value">−9,4 pts</p>
+            <p class="stat-label">Master informatique, de 2022 à 2024</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">−3,9 pts</p>
+            <p class="stat-label">Ensemble des masters, même période</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">49,9&nbsp;%</p>
+            <p class="stat-label">Diplômés 2024 d'informatique en emploi salarié six mois après le diplôme</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="introduction">
+        <h2>1. Introduction</h2>
+        <p>
+          Pendant des années, le master informatique a eu la réputation d'ouvrir les portes de
+          l'emploi presque à coup sûr. Les difficultés récentes du recrutement des profils juniors dans
+          le numérique posent une question simple&nbsp;: cette réputation est-elle encore vraie&nbsp;?
+        </p>
+        <p>
+          Cette étude répond à trois questions. L'insertion des diplômés a-t-elle changé entre 2022 et
+          2024&nbsp;? Ce changement est-il propre à l'informatique&nbsp;? Et qui a été le moins touché&nbsp;?
+        </p>
+      </section>
+
+      <section id="donnees">
+        <h2>2. Données et méthode</h2>
+        <p>
+          Les données viennent du dispositif
+          <a href="https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/">InserSup</a>
+          du ministère de l'Enseignement supérieur. Il ne s'agit pas d'une enquête&nbsp;: le ministère
+          rapproche les fichiers d'inscription des étudiants et les déclarations sociales des
+          employeurs. Les chiffres couvrent donc presque tous les diplômés, et non un échantillon de
+          répondants.
+        </p>
+        <p>
+          L'indicateur principal est la part des diplômés en <strong>emploi salarié en France</strong>
+          12 mois après le diplôme. Nous comparons des taux plutôt que des effectifs, car le nombre de
+          diplômés change chaque année. Seuls les diplômés sont pris en compte, et seuls les masters
+          d'au moins 500 diplômés sont comparés entre eux. Pour chaque évolution, nous calculons une
+          marge d'erreur à 95&nbsp;% (voir l'<a href="#annexe">annexe</a>).
+        </p>
+      </section>
+
+      <section id="resultats">
+        <h2>3. Résultats</h2>
+
+        <h3>3.1 L'informatique a perdu son avantage</h3>
+        <p>
+          En 2022, les diplômés d'informatique étaient en emploi salarié en France 4,7 points plus
+          souvent que la moyenne des masters. En 2024, ils sont 0,9 point en dessous. Cette baisse de
+          9,4 points dépasse largement sa marge d'erreur (±2,2 points). Elle est encore plus forte peu
+          après le diplôme&nbsp;: à six mois, le taux passe de 63,1&nbsp;% à 49,9&nbsp;%. À 18 mois,
+          l'écart se réduit sans disparaître (74,3&nbsp;% contre 66,2&nbsp;%).
+        </p>
+
+        <figure class="explorer">
+          <figcaption>
+            <strong>Figure 1.</strong> Taux d'emploi salarié en France 12 mois après le diplôme, par
+            promotion. Choisissez un master pour le comparer à la moyenne.
+          </figcaption>
+
+          <label for="master">Master</label>
+          <select id="master"></select>
+
+          <p class="legend">
+            <span class="key"></span><span id="legend-name"></span>
+            <span class="key average"></span>Moyenne des masters
+          </p>
+          <div id="chart"></div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Promotion</th>
+                <th>Diplômés</th>
+                <th>Taux d'emploi</th>
+                <th>Écart avec la moyenne</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+
+          <p class="note">
+            Quand un master compte peu de diplômés, son taux peut beaucoup varier par hasard.
+            Source&nbsp;: InserSup.
+          </p>
+        </figure>
+
+        <h3>3.2 L'informatique n'est pas la seule filière touchée</h3>
+        <p>
+          Parmi les 45 masters qui comptent au moins 500 diplômés, 19 connaissent une baisse nette
+          entre 2022 et 2024, et aucun ne connaît de hausse nette. La MIAGE, filière proche de
+          l'informatique, recule presque autant (−8,9 points). Le recul de l'informatique est donc
+          parmi les plus forts, sans être exceptionnel&nbsp;: il s'inscrit dans un ralentissement plus
+          large.
+        </p>
+
+        <h3>3.3 Qui a été le moins touché&nbsp;?</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>
+              <strong>Tableau 1.</strong> Taux d'emploi salarié en France à 12 mois, master informatique.
+            </caption>
+            <thead>
+              <tr>
+                <th>Groupe</th>
+                <th>2022</th>
+                <th>2024</th>
+                <th>Évolution</th>
+                <th>Marge d'erreur</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Apprentis</td><td>81,1&nbsp;%</td><td>73,5&nbsp;%</td><td>−7,6 pts</td><td>±3,6</td></tr>
+              <tr><td>Autres diplômés</td><td>71,1&nbsp;%</td><td>59,7&nbsp;%</td><td>−11,3 pts</td><td>±2,7</td></tr>
+              <tr><td>Hommes</td><td>75,0&nbsp;%</td><td>64,1&nbsp;%</td><td>−10,9 pts</td><td>±2,5</td></tr>
+              <tr><td>Femmes</td><td>69,0&nbsp;%</td><td>65,0&nbsp;%</td><td>−4,1 pts</td><td>±4,7</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Les apprentis gardent un avantage net&nbsp;: en 2024, 73,5&nbsp;% sont en emploi salarié en
+          France, contre 59,7&nbsp;% des autres diplômés. Leur taux a pourtant baissé lui aussi. Il
+          semble avoir moins baissé que celui des autres, mais la différence entre les deux baisses
+          (3,7 points) reste dans la marge d'erreur (±4,5)&nbsp;: on ne peut donc pas affirmer que
+          l'apprentissage a protégé de la baisse.
+        </p>
+        <p>
+          L'écart entre les hommes et les femmes s'est refermé. Les hommes avaient 6 points d'avance
+          en 2022&nbsp;; en 2024, les deux groupes sont au même niveau. Ce n'est pas la situation des
+          femmes qui s'est améliorée&nbsp;: c'est celle des hommes qui s'est dégradée.
+        </p>
+
+        <aside class="box">
+          <h4>L'apprentissage est-il la cause de l'emploi&nbsp;?</h4>
+          <p>
+            Pas forcément. Les apprentis ne sont pas tirés au sort&nbsp;: ils ont été choisis par une
+            entreprise. Si les entreprises retiennent les candidats qui avaient déjà les meilleures
+            chances de trouver un emploi, ces étudiants auraient peut-être obtenu un poste même sans
+            apprentissage. On parle de <strong>biais de sélection</strong>.
+          </p>
+          <p>
+            Deux autres explications restent possibles. L'apprentissage donne une expérience
+            professionnelle qui rassure les recruteurs. Et de nombreux apprentis sont embauchés par
+            l'entreprise qui les a formés.
+          </p>
+          <p>
+            Ces données ne permettent pas de départager ces explications. Il faudrait comparer des
+            étudiants semblables avant leur entrée en master, dont certains seulement ont suivi
+            l'apprentissage. La conclusion prudente est donc&nbsp;: <em>les apprentis sont plus souvent
+            en emploi</em>, et non <em>l'apprentissage fait trouver un emploi</em>.
+          </p>
+        </aside>
+      </section>
+
+      <section id="limites">
+        <h2>4. Limites</h2>
+        <ul>
+          <li>
+            Les emplois à l'étranger et le travail indépendant ne sont pas comptés. «&nbsp;Pas en emploi
+            salarié en France&nbsp;» ne veut donc pas dire «&nbsp;au chômage&nbsp;».
+          </li>
+          <li>
+            Les données décrivent ce qui a changé, pas pourquoi. L'intelligence artificielle, la
+            conjoncture ou la baisse des recrutements juniors restent des hypothèses.
+          </li>
+          <li>
+            Les salaires des promotions 2023 et 2024 ne sont pas encore publiés.
+          </li>
+          <li>
+            Le taux de la promotion 2019 pour l'ensemble des masters est anormalement bas. Il est
+            exclu tant que cette anomalie n'est pas expliquée.
+          </li>
+        </ul>
+      </section>
+
+      <section id="conclusion">
+        <h2>5. Conclusion</h2>
+        <p>
+          Le master informatique reste un diplôme qui mène à l'emploi pour une majorité de diplômés,
+          mais il ne garantit plus un avantage sur les autres masters. Entre 2022 et 2024, il a perdu
+          plus de terrain que la moyenne, surtout dans les premiers mois après le diplôme. Pour un
+          étudiant, l'apprentissage reste associé à de meilleurs résultats, sans que l'on puisse dire
+          qu'il en est la cause.
+        </p>
+      </section>
+
+      <section id="annexe">
+        <h2>Annexe&nbsp;: la marge d'erreur</h2>
+        <p>
+          Même si les chances réelles de trouver un emploi ne changeaient pas, le taux observé varierait
+          un peu d'une promotion à l'autre, simplement par hasard. Cette variation est d'autant plus
+          grande que le groupe est petit.
+        </p>
+        <p>
+          Pour un taux <em>p</em> mesuré sur <em>n</em> diplômés, la variation due au hasard vaut
+          environ √(<em>p</em>(1&nbsp;−&nbsp;<em>p</em>)&nbsp;/&nbsp;<em>n</em>). Pour une évolution
+          entre deux promotions, on combine les deux variations, puis on multiplie par 1,96 pour
+          obtenir une marge à 95&nbsp;%. Une évolution est dite <strong>nette</strong> lorsqu'elle
+          dépasse cette marge.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>
+      Source&nbsp;: InserSup, ministère de l'Enseignement supérieur, Licence Ouverte v2.0.
+      Données téléchargées le 12 décembre 2026.
     </p>
+  </footer>
 
-    <label for="master">Choisissez un master</label>
-    <select id="master"></select>
-
-    <p class="legend">
-      <span class="key"></span><span id="legend-name"></span>
-      <span class="key average"></span>Moyenne des masters
-    </p>
-    <div id="chart"></div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Promotion</th>
-          <th>Diplômés</th>
-          <th>Taux d'emploi</th>
-          <th>Écart avec la moyenne</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-
-    <p class="note">
-      Emploi salarié en France, 12 mois après le diplôme. L'emploi à l'étranger
-      et le travail indépendant ne sont pas comptés. Quand un master compte peu de diplômés, son taux peut beaucoup varier par hasard. Source : InserSup.
-    </p>
-  </main>
   <script type="module" src="app.js"></script>
 </body>
 </html>

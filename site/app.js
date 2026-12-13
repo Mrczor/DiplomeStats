@@ -20,7 +20,7 @@ function drawChart(name, selected) {
       marginTop: 36,
       style: { fontSize: "13px" },
       ariaLabel: `Taux d'emploi par promotion : ${name} et moyenne des masters`,
-      x: { type: "point", domain: YEARS, label: "Promotion", tickFormat: String },
+      x: { type: "point", domain: YEARS, label: null, tickFormat: String },
       y: { domain: [0, 100], grid: true, label: "Taux d'emploi (%)" },
       marks: [
         Plot.lineY(averages, { x: "year", y: "rate_12", stroke: "#6b7280", strokeWidth: 2, strokeDasharray: "6 4" }),
@@ -87,6 +87,14 @@ async function start() {
 }
 
 select.addEventListener("change", () => showMaster(select.value));
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (data.length) showMaster(select.value);
+  }, 200);
+});
 start().catch((error) => {
   console.error(error);
   rows.innerHTML = '<tr><td colspan="4">Impossible de charger les données.</td></tr>';
